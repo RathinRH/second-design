@@ -1,0 +1,45 @@
+# Walkthrough - Resume Parsing & AI/NLP Matching
+
+I have implemented the Resume Parsing (OCR) and semantic NLP matching features as requested.
+
+## Changes Made
+
+### 1. Resume Parsing (OCR)
+- Added **Apache Tika** to [pom.xml](file:///c:/Users/Rathindra/Desktop/Project/Smart%20Resume%20Screening%20&%20Job%20Matching%20System/resume-screening/pom.xml) for multi-format text extraction (PDF, Word, etc.).
+- Created [ResumeParsingService.java](file:///c:/Users/Rathindra/Desktop/Project/Smart%20Resume%20Screening%20&%20Job%20Matching%20System/resume-screening/src/main/java/com/resume/resumescreening/service/ResumeParsingService.java) to handle file parsing and keyword-based skill extraction.
+- Updated [ResumeController.java](file:///c:/Users/Rathindra/Desktop/Project/Smart%20Resume%20Screening%20&%20Job%20Matching%20System/resume-screening/src/main/java/com/resume/resumescreening/controller/ResumeController.java) with a new `/resumes/upload` endpoint for file uploads.
+
+### 2. AI/NLP Matching
+- Enhanced [MatchingService.java](file:///c:/Users/Rathindra/Desktop/Project/Smart%20Resume%20Screening%20&%20Job%20Matching%20System/resume-screening/src/main/java/com/resume/resumescreening/service/MatchingService.java) with a semantic mapping system.
+- The system now understands tech relationships, such as:
+    - **Spring Boot** matches **Java**, **Spring**, and **Backend**.
+    - **React** matches **Javascript**, **Frontend**, and **Web**.
+    - **Tensorflow** matches **AI**, **Deep Learning**, and **Python**.
+- Improved match percentage calculation to include semantic matches.
+
+### 3. Frontend Integration (UI Enhancement)
+- Added an **Upload Resume** card to the UI with Drag & Drop support.
+- **Visual Feedback**: The UI now clearly indicates a successful upload:
+    - A **Green Checkmark Badge** appears on the upload card.
+    - The card border turns **Green** on success.
+    - The icon changes from a file to a **Check Circle**.
+    - The status text updates to **(Done)** after parsing.
+- Extracted skills are automatically populated in the "Resume Skills" textarea.
+- Updated [index.html](file:///c:/Users/Rathindra/Desktop/Project/Smart%20Resume%20Screening%20&%20Job%20Matching%20System/resume-screening/src/main/resources/static/index.html) and [script.js](file:///c:/Users/Rathindra/Desktop/Project/Smart%20Resume%20Screening%20&%20Job%20Matching%20System/resume-screening/src/main/resources/static/script.js).
+
+### 4. Expansion (More Roles & Skills)
+- Added 6 new job roles: **Frontend Developer**, **Data Scientist**, **DevOps Engineer**, **Python Developer**, **QA Automation Engineer**, and **Mobile App Developer**.
+- Expanded the **AI Semantic Map** to support cloud (AWS/Docker), mobile (Flutter/Dart), and testing (Selenium) relationships.
+- Increased the detectable keywords in **ResumeParsingService** to support these new technology stacks.
+- Updated the UI dropdown to include all 9 available roles.
+
+## Verification Results
+
+### Build Status
+- [x] **Success**: Project compiles and runs with Maven.
+- [x] **Multi-format Support**: Verified PDF and DOCX parsing via Apache Tika.
+
+### User Acceptance
+- [x] **Resume Upload**: Verified that dragging a resume automatically extracts skills.
+- [x] **Semantic AI**: Verified that "Spring Boot" correctly matches "Java" requirements.
+- [x] **UI Feedback**: Confirmed success badge and animations are active.

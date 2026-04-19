@@ -1,0 +1,52 @@
+# Intelligent Classification Pipeline Plan
+
+## Goal
+Implement a smart 2-stage analysis pipeline that:
+1.  **Stage 1 (Classification)**: Auto-detects if the uploaded sound is **Heart**, **Lung**, or **Mixed**.
+2.  **Stage 2 (Diagnosis)**: Uses the appropriate specialized model to determine if the condition is **Normal** or **Abnormal**.
+
+## User Review Required
+> [!TIP]
+> **3-Class Detection**: You asked to distinguish Heart vs Lung. I will also include **Mixed** as a 3rd category, as your dataset contains mixed sounds. This ensures the system doesn't get confused by files containing both.
+
+## Proposed Changes
+
+### 1. New Data Loader & Training Script (Stage 1)
+#### [NEW] [src/dataset_loader_type.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/dataset_loader_type.py)
+- **Purpose**: Loads all data for Type classification.
+- **Classes**:
+    - 0: Heart (from `data/mix/heart`)
+    - 1: Lung (from `data/mix/lung`)
+    - 2: Mixed (from `data/mix/mixed`)
+
+#### [NEW] [src/train_type_classifier.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/train_type_classifier.py)
+- **Model**: CNN + BiLSTM (similar architecture).
+- **Goal**: Train to distinguish distinct spectral features of Heart vs Lung vs Mixed.
+- **Output**: `models/type_classifier.h5`.
+
+### 2. Refine Heart Model (Stage 2)
+#### [NEW] [src/dataset_loader_heart_mix.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/dataset_loader_heart_mix.py)
+- **Purpose**: Load Heart data specifically from the Mix dataset (`data/mix/heart`) using `mix_labels.csv`.
+- **Reason**: Ensures the "Heart" model is perfectly aligned with the other models in this pipeline.
+
+#### [NEW] [src/train_heart_mix_model.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/train_heart_mix_model.py)
+- **Output**: `models/heart_mix_model.h5`. (Replaces usage of generic `heart_model.h5`).
+
+### 3. Update Application Logic
+#### [MODIFY] [src/app.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/app.py)
+- **Logic Change**:
+    1.  Receive audio file.
+    2.  Predict Type using `type_classifier.h5`.
+    3.  Route to specific model (`heart_mix`, `lung`, or `mix`) based on type.
+    4.  Return JSON with `{ "type": "Lung", "condition": "Abnormal", ... }`.
+
+#### [MODIFY] [src/templates/index.html](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/templates/index.html)
+- **UI Update**:
+    - Remove "Select Model" radio buttons (or keep as "Auto-detect" default).
+    - Display detected **Sound Type** alongside the **Result**.
+
+## Verification Plan
+1.  Train `type_classifier`.
+2.  Train `heart_mix_model`.
+3.  Test `app.py` with known H, L, and M files.
+4.  Verify that H files are detected as "Heart" and then correctly diagnosed.

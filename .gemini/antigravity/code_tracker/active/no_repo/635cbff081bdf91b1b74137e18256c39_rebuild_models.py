@@ -1,0 +1,30 @@
+§import os
+import sys
+
+# Add src to path
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+
+print("üîÑ Starting Full Model Retraining Pipeline (CNN-BiLSTM)...\n")
+
+def run_script(script_name):
+    print(f"\n--- Running {script_name} ---")
+    ret = os.system(f'"{sys.executable}" src/{script_name}')
+    if ret != 0:
+        print(f"‚ùå Error running {script_name}!")
+        return False
+    return True
+
+scripts = [
+    "train_model.py",           # Heart
+    "train_lung_model.py",      # Lung
+    "train_mix_model.py",       # Mix (newly augmented)
+    "train_type_classifier.py"  # Type
+]
+
+for script in scripts:
+    if not run_script(script):
+        print(f"\n‚ùå Pipeline stopped at {script}")
+        break
+
+print("\n‚úÖ All models rebuilt successfully!")
+ *cascade08*cascade08  *cascade08 #*cascade08#$ *cascade08$'*cascade08') *cascade08)**cascade08*, *cascade08,<*cascade08<f *cascade08fg*cascade08gk *cascade08kl*cascade08lp *cascade08pq*cascade08qr *cascade08rv*cascade08vw *cascade08wx*cascade08xy *cascade08yz*cascade08z{ *cascade08{|*cascade08|~ *cascade08~Ü*cascade08Üã *cascade08ãç*cascade08çí *cascade08íì*cascade08ìï *cascade08ïô*cascade08ôü *cascade08ü† *cascade08†£*cascade08£§ *cascade08§¶*cascade08¶ß *cascade08ß™*cascade08™≤ *cascade08≤‚ *cascade08‚Â*cascade08Â˚ *cascade08˚ˇ*cascade08ˇà *cascade08àä*cascade08äã *cascade08ãå*cascade08åç *cascade08çê*cascade08êë *cascade08ëì*cascade08ìñ *cascade08ñò *cascade08òô*cascade08ôö *cascade08öú*cascade08úù *cascade08ù§*cascade08§• *cascade08•´*cascade08´≠ *cascade08≠±*cascade08±∑ *cascade08∑Ω *cascade08Ωæ*cascade08æø *cascade08ø≈ *cascade08≈«*cascade08«Ã *cascade08ÃÕ*cascade08Õœ *cascade08œ—*cascade08—€ *cascade08€Ê*cascade08ÊÁ *cascade08ÁÏ*cascade08ÏÌ *cascade08ÌÓ*cascade08ÓÔ *cascade08ÔÙ*cascade08Ùı *cascade08ıˆ*cascade08ˆ˝ *cascade08˝˛*cascade08˛ˇ *cascade08ˇÖ*cascade08Öè *cascade08èù*cascade08ù° *cascade08°¢*cascade08¢£ *cascade08£®*cascade08®Æ *cascade08Æ∑*cascade08∑∏ *cascade08∏π*cascade08π∫ *cascade08∫Ω*cascade08Ω¡ *cascade08¡¬*cascade08¬ƒ *cascade08ƒ«*cascade08«» *cascade08»…*cascade08…  *cascade08 Œ*cascade08Œœ *cascade08œ“*cascade08“› *cascade08›ﬁ*cascade08ﬁﬂ *cascade08ﬂÊ*cascade08ÊÍ *cascade08ÍÏ*cascade08ÏÌ *cascade08ÌÓ*cascade08ÓÒ *cascade08ÒÛ*cascade08ÛÙ *cascade08Ùˆ*cascade08ˆ¸ *cascade08¸˛*cascade08˛ˇ *cascade08ˇÄ*cascade08ÄÜ *cascade08Üá*cascade08áà *cascade08àå*cascade08åí *cascade08íì*cascade08ìï *cascade08ïñ*cascade08ñò *cascade08òö*cascade08öõ *cascade08õú*cascade08úû *cascade08û†*cascade08†° *cascade08°•*cascade08•¶ *cascade08¶ß*cascade08ßÆ *cascade08Æ≤*cascade08≤≥ *cascade08≥¥*cascade08¥µ *cascade08µ∂*cascade08∂∑ *cascade08∑∫*cascade08∫º *cascade08º¿*cascade08¿¡ *cascade08¡ƒ*cascade08ƒÕ *cascade08ÕŒ*cascade08Œ— *cascade08—’*cascade08’÷ *cascade08÷ÿ*cascade08ÿŸ *cascade08Ÿﬁ*cascade08ﬁ‡ *cascade08‡·*cascade08·‚ *cascade08‚‰*cascade08‰Á *cascade08ÁË*cascade08ËÈ *cascade08ÈÎ*cascade08ÎÏ *cascade08ÏÙ*cascade08Ùı *cascade08ı˜*cascade08˜¯ *cascade08¯˘*cascade08˘Ä *cascade08ÄÉ*cascade08ÉÖ *cascade08Öâ*cascade08âê *cascade08êí*cascade08íì *cascade08ìñ*cascade08ñò *cascade08òõ*cascade08õ° *cascade08°•*cascade08•¶ *cascade08¶©*cascade08©¥ *cascade08¥µ*cascade08µ∂ *cascade08∂∑*cascade08∑∏ *cascade08∏√*cascade08√≈ *cascade08≈Ã*cascade08ÃÕ *cascade08Õ◊*cascade08◊› *cascade08›ﬂ*cascade08ﬂÍ *cascade08ÍÔ*cascade08ÔÒ *cascade08ÒÛ*cascade08Û¸ *cascade08¸ˇ*cascade08ˇ§ *cascade082[file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/rebuild_models.py

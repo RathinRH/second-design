@@ -1,0 +1,1 @@
+- [x] Explain visual outputs (Spectrogram and Confusion Matrix) <!-- id: 0 -->

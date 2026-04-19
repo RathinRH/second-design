@@ -1,0 +1,34 @@
+# Synthetic Normal Mix Data Generation
+
+## Goal
+Increase the number of "Normal" samples in the Mix dataset to improve class balance for training.
+
+## Changes
+### Generated Data
+- **Script**: [src/generate_normal_mix_data.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/generate_normal_mix_data.py)
+- **Source**: Combined 9 Normal Heart files and 12 Normal Lung files.
+- **Output**: 60 new mixed audio files created in `data/mix/mixed/` (IDs M0146 to M0205).
+- **Metadata**: Updated `data/mix_labels.csv` with new entries.
+
+## Verification Results
+Ran `src/dataset_loader_mix.py` to verify the new dataset counts.
+
+| Metric | Before | After | Change |
+| :--- | :--- | :--- | :--- |
+| **Total Samples** | 145 | 205 | +60 |
+| **Normal Samples** | 3 | 63 | +60 |
+| **Abnormal Samples** | 142 | 142 | 0 |
+
+### Verification Command
+```bash
+python src/dataset_loader_mix.py
+```
+
+### Output Snapshot
+```
+✅ Mix dataset loaded
+X shape: (205, 64, 128)
+y shape: (205,)
+Normal samples: 63
+Abnormal samples: 142
+```

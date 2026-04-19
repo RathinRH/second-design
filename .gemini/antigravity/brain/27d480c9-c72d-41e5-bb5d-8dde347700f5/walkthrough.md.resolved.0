@@ -1,0 +1,34 @@
+# Project Fix Walkthrough
+
+I have audited and fixed the codebase to improve reliability and prevent performance issues. However, the application currently cannot run due to an incompatible Python version.
+
+## Changes Made
+### Code Refactoring
+- **Refactored Data Loaders**: Modified [dataset_loader.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/dataset_loader.py), [dataset_loader_lung.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/dataset_loader_lung.py), [dataset_loader_mix.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/dataset_loader_mix.py), and [dataset_loader_type.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/dataset_loader_type.py) to prevent data loading from happening immediately upon import. This ensures that importing these modules is fast and safe.
+- **Updated Training Scripts**: Updated [train_model.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/train_model.py), [train_lung_model.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/train_lung_model.py), [train_mix_model.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/train_mix_model.py), and [train_type_classifier.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/train_type_classifier.py) to use the new loader functions.
+- **Improved App Robustness**: Updated [app.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/app.py) to handle model loading errors gracefully and added better error logging.
+
+## Current Blocker: Python Version
+The project requires **TensorFlow 2.15.0** (or similar), which is **not compatible with Python 3.14.2** (your current version). TensorFlow generally supports Python 3.9 - 3.12.
+
+### Steps to Resolve
+1.  **Install Python 3.10 or 3.11** from python.org.
+2.  Create a new virtual environment using the compatible python version:
+    ```powershell
+    py -3.11 -m venv venv_new
+    ```
+3.  Activate the new environment:
+    ```powershell
+    .\venv_new\Scripts\Activate.ps1
+    ```
+4.  Install dependencies:
+    ```powershell
+    pip install -r requirements.txt
+    ```
+5.  Run the application:
+    ```powershell
+    python src/app.py
+    ```
+
+## Verification
+Once the correct Python version is used, the application should launch at `http://127.0.0.1:5000`.

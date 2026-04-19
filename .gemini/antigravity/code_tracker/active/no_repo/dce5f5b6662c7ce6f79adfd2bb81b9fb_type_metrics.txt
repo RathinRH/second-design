@@ -1,0 +1,19 @@
+�≡ƒÜÇ Training Type Classifier (Random Forest)...
+Γ£à Type Classification Data Loaded
+ΓÅ│ Fitting model...
+
+Γ£à Type Classifier Accuracy: 94.83%
+
+Classification Report:
+
+              precision    recall  f1-score   support
+
+           0       0.93      0.97      0.95        29
+           1       0.96      0.93      0.95        29
+
+    accuracy                           0.95        58
+   macro avg       0.95      0.95      0.95        58
+weighted avg       0.95      0.95      0.95        58
+
+≡ƒÆ╛ Model saved to models/type_classifier.pkl
+�2Vfile:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/type_metrics.txt

@@ -1,0 +1,5 @@
+{
+  "artifactType": "ARTIFACT_TYPE_WALKTHROUGH",
+  "summary": "Walkthrough of the CNN-BiLSTM migration for heart, lung, and mixed sound models. Includes details on training, inference updates, and performance verification.",
+  "updatedAt": "2026-02-21T04:24:28.233153Z"
+}

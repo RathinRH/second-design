@@ -1,0 +1,34 @@
+# Fix ModuleNotFoundError: No module named 'tensorflow'
+
+The error occurs because the terminal is using the system Python instead of the virtual environment where your project dependencies are installed.
+
+## Proposed Solution
+
+You need to activate the virtual environment `venv_fix` before running your scripts.
+
+### Steps to Follow
+
+1.  **Activate the Virtual Environment**:
+    Run this command in your terminal while in the `cardiopulmonary_ai` directory:
+    ```powershell
+    .\venv_fix\Scripts\activate
+    ```
+
+2.  **Run the Script Again**:
+    Once the environment is active (you should see [(venv_fix)](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/evaluate_model_performance.py#64-94) at the start of your terminal prompt), run your command:
+    ```powershell
+    python src/evaluate_model_performance.py
+    ```
+
+### If activation fails or the error persists:
+If you still get the error after activating, you may need to ensure all requirements are installed in that environment:
+```powershell
+pip install -r requirements.txt
+```
+
+## Verification Plan
+
+### Manual Verification
+- [ ] Run [.\venv_fix\Scripts\activate](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/venv_fix/Scripts/activate).
+- [ ] Run `python src/evaluate_model_performance.py`.
+- [ ] Confirm that `tensorflow` is imported successfully and accuracy results are displayed.

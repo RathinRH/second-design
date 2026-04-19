@@ -1,0 +1,35 @@
+# Implementation Plan - Restore CNN-BiLSTM Models
+
+The goal is to revert the training scripts from Random Forest (shallow learning) back to the Deep Learning architecture (CNN-BiLSTM) that achieved ~92% accuracy.
+
+## User Review Required
+> [!IMPORTANT]
+> This change **requires TensorFlow**. The current environment seems to lack it (`ModuleNotFoundError` in previous steps). You may need to install it via `pip install tensorflow` or switch to the correct Python environment.
+
+## Proposed Changes
+
+### Source Code (`src/`)
+
+#### [MODIFY] [train_model.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/train_model.py)
+- Replace `RandomForestClassifier` with a `tensorflow.keras.models.Sequential` model.
+- Architecture:
+  - Conv2D layers for spatial features (spectrogram patterns).
+  - TimeDistributed or Reshape to feed into LSTM.
+  - Bidirectional LSTM for temporal dependency.
+  - Dense output layer.
+
+#### [MODIFY] [train_lung_model.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/train_lung_model.py)
+- Apply the same CNN-BiLSTM architecture.
+- Ensure correct class balancing or weights if needed.
+
+#### [MODIFY] [train_type_classifier.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/train_type_classifier.py)
+- Apply the same architecture for binary classification (Heart vs Lung).
+
+## Verification Plan
+
+### Automated Tests
+- Run `python src/train_model.py` (Dry run or 1 epoch) to verify graph construction.
+- NOTE: If TensorFlow is missing, verification will fail until installed.
+
+### Manual Verification
+- Check model summary output for "Bidirectional" and "Conv2D" layers.

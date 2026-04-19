@@ -1,0 +1,15 @@
+# ChatApp Project Analysis
+
+- [ ] Analyze Codebase
+    - [ ] [ChatServer.java](file:///c:/Users/Rathindra/Desktop/Project/ChatApp/ChatBot/src/ChatServer.java)
+    - [ ] [ChatClient.java](file:///c:/Users/Rathindra/Desktop/Project/ChatApp/ChatBot/src/ChatClient.java)
+    - [ ] [Connection.java](file:///c:/Users/Rathindra/Desktop/Project/ChatApp/ChatBot/src/Connection.java)
+    - [ ] [ChatGUIApp.java](file:///c:/Users/Rathindra/Desktop/Project/ChatApp/ChatBot/src/ChatGUIApp.java)
+- [ ] Draft Project Analysis Report
+    - [ ] What we have done (Features & Functionality)
+    - [ ] How we have done (Architecture & Implementation)
+    - [ ] Why we have done (Motivation & Problem Statement)
+    - [ ] Future Scope
+    - [ ] Applications
+    - [ ] Advantages & Disadvantages
+- [ ] Verify understanding of "Active" vs "Legacy" project context (confirming focus on ChatApp)

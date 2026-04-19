@@ -1,0 +1,28 @@
+# Added Reva University Logo
+
+I have updated the UI to display the Reva University logo at the top center of the page.
+
+## Changes Made
+
+### UI Updates
+- **[src/templates/index.html](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/templates/index.html)**: Added an `<img>` tag and CSS styles for the logo within the `.header` section.
+- **CSS**: The logo is centered above the title with responsive sizing (max-width: 200px).
+
+### Static Assets
+- **`src/static/images/`**: Created this directory structure to store the logo.
+
+## Verification & Next Steps
+
+### Add Your Logo
+Since I could not automatically download the high-resolution official logo, I have set up the code to look for a file named `reva_logo.png`.
+
+1.  **Locate your logo file**: Find the `reva_logo.png` (or `.jpg`) file you want to use.
+2.  **Copy to folder**: Place the file in the following implementation path:
+    `c:\Users\Rathindra\Desktop\Minor Project\cardiopulmonary_ai\src\static\images\`
+3.  **Rename**: Ensure the file is named `reva_logo.png`.
+    - *If your file is a JPG or other format, update `index.html` line 289 to match the filename.*
+
+### Verify in Browser
+1.  Run the application: `python src/app.py`
+2.  Open `http://localhost:5000`
+3.  You should see the logo displayed above the "Acoustic Heart–Lung–Noise Classification" title.

@@ -1,0 +1,8 @@
+# Task: Augment Heart Dataset
+
+- [ ] Analyze existing data processing and loading scripts [/]
+- [ ] Research and design augmentation techniques
+- [ ] Create a data augmentation script
+- [ ] Run augmentation to increase heart dataset size
+- [ ] Verify augmented dataset balance and size
+- [ ] Update documentation (if necessary)

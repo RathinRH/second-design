@@ -1,0 +1,6 @@
+- [x] Install `flask`, `werkzeug`, and `pandas`
+- [x] Investigate why user's reported accuracy (Heart 80%, Mix 68%) is lower than my verification.
+    - Result: User was likely running old/incompatible evaluation script.
+- [x] Run [evaluate_all.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/evaluate_all.py) (migrated version) to confirm current model performance.
+- [x] Ensure [app.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/app.py) runs successfully.
+    - Dependencies fixed. Models verified.

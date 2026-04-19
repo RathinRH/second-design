@@ -1,0 +1,8 @@
+# Task: Migrate Models to CNN-BiLSTM
+
+- [/] Plan CNN-BiLSTM Architecture
+- [ ] Implement CNN-BiLSTM training for Heart model
+- [ ] Implement CNN-BiLSTM training for Lung model
+- [ ] Implement CNN-BiLSTM training for Mix model
+- [ ] Update inference Logic in app.py
+- [ ] Verify models and performance

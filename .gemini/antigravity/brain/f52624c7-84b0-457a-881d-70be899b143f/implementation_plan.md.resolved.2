@@ -1,0 +1,32 @@
+# UI Layout Refactor (REVERTED)
+
+> [!WARNING]
+> This plan was reverted at user request. The UI has been restored to the single-card layout.
+
+Refactor the single-card layout into a modern dashboard-style split view.
+
+## Proposed Changes
+
+### [MODIFY] [index.html](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/templates/index.html)
+
+1.  **Global Header**:
+    - Move `.university-logo` out of `.main-container`.
+    - Place it in a `<nav>` or `<header>` fixed/sticky at the top.
+    - Center the logo.
+
+2.  **Main Layout (`.dashboard-container`)**:
+    - Replace/Wrap `.main-container` with a wider container.
+    - Use CSS Grid: `grid-template-columns: 1fr 1fr;` (on Desktop).
+
+3.  **Left Panel (`.control-panel`)**:
+    - Contains: Page Title, Mode Selection, Upload Area.
+
+4.  **Right Panel (`.result-panel`)**:
+    - Contains: Result Card, Recommendation.
+    - Initially shows a "Waiting for input" placeholder state? Or hidden until active?
+    - *Decision*: Hidden initially or occupying space? The user said "result section in the left side" (likely meaning the other side). I'll make it visible but empty or placeholder to balance the UI.
+
+## Verification Plan
+1.  Verify Logo is centered at top of viewport.
+2.  Verify Input section is on the Left.
+3.  Verify Results appear on the Right (or Left if strictly following user text, but "Input Left, Result Right" is the standard interpretation of this request). I'll place Results on the Right for better UX, as "Left + Left" implies a single column which they already had.

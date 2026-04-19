@@ -1,0 +1,37 @@
+# Generate Additional Normal Mix Data
+
+## Goal Description
+The dataset is currently highly imbalanced with only 3 "Normal" mix samples versus 142 "Abnormal" samples. The goal is to generate more "Normal" mix samples by synthetically combining existing "Normal" heart and "Normal" lung audio files.
+
+## User Review Required
+> [!NOTE]
+> I will be generating synthetic data. The "Location" field in the CSV will be set to the Heart sound's location for simplicity, as mixed sounds don't have a single anatomical location.
+> I will generate up to 50 new samples.
+
+## Proposed Changes
+
+### Data Generation Script
+#### [NEW] [generate_normal_mix_data.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/generate_normal_mix_data.py)
+- Script to:
+    - Read [data/mix_labels.csv](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/data/mix_labels.csv) to determine the starting ID (e.g., M0146).
+    - Scan `data/heart/normal` and `data/lung/normal` for source files.
+    - Generate combinations of heart and lung sounds.
+    - Create mixed audio files using `librosa` and `soundfile`.
+    - Save new files to `data/mix/mixed/`.
+    - Append new entries to `data/mix_labels.csv`.
+
+### Data Files
+#### [MODIFY] [mix_labels.csv](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/data/mix_labels.csv)
+- Will be updated with approximately 50 new rows.
+
+## Verification Plan
+
+### Automated Verification
+- Run `dataset_loader_mix.py` to verify:
+    - The total number of samples has increased.
+    - The number of "Normal" samples has increased significantly (e.g., from 3 to ~53).
+    - The data loading pipeline still works without errors.
+
+### Manual Verification
+- Inspect `data/mix_labels.csv` to ensure new rows are added correctly.
+- Listen to a few generated files (if possible, or check file sizes/existence).

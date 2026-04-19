@@ -1,0 +1,6 @@
+# Task: Fix Tensorflow Import Error
+
+- [ ] Analyze [src/train_lung_model.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/train_lung_model.py) to verify the import statement <!-- id: 0 -->
+- [ ] Check `ENVIRONMENT_SETUP.md` for dependencies <!-- id: 1 -->
+- [ ] Verify installed packages in the current environment <!-- id: 2 -->
+- [ ] Resolve the import error (install package or fix import path) <!-- id: 3 -->

@@ -1,0 +1,6 @@
+{
+  "artifactType": "ARTIFACT_TYPE_IMPLEMENTATION_PLAN",
+  "summary": "Updated plan to handle Python 3.14 incompatibility and refactor `dataset_loader` to use a function instead of global variables.",
+  "updatedAt": "2026-02-10T11:19:16.645001500Z",
+  "version": "1"
+}

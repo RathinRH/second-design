@@ -1,0 +1,5 @@
+# Tasks
+
+- [ ] Install missing dependencies <!-- id: 0 -->
+    - [ ] Install numpy, librosa, matplotlib <!-- id: 1 -->
+- [ ] Verify fix by running audio_features.py <!-- id: 2 -->

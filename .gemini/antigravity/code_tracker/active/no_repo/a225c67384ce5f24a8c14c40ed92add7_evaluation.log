@@ -1,0 +1,12 @@
+Õ	2026-02-11 16:59:29.244767: I tensorflow/core/util/port.cc:113] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING:tensorflow:From C:\Users\Rathindra\Desktop\Minor Project\cardiopulmonary_ai\venv\lib\site-packages\keras\src\losses.py:2976: The name tf.losses.sparse_softmax_cross_entropy is deprecated. Please use tf.compat.v1.losses.sparse_softmax_cross_entropy instead.
+
+Traceback (most recent call last):
+  File "C:\Users\Rathindra\Desktop\Minor Project\cardiopulmonary_ai\src\evaluate_model_performance.py", line 9, in <module>
+    import dataset_loader as heart_loader
+  File "C:\Users\Rathindra\Desktop\Minor Project\cardiopulmonary_ai\src\dataset_loader.py", line 13, in <module>
+    print("\U0001f4c1 Loading data from:", DATA_DIR)
+  File "C:\Users\Rathindra\AppData\Local\Programs\Python\Python310\lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f4c1' in position 0: character maps to <undefined>
+Õ	2Tfile:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/evaluation.log

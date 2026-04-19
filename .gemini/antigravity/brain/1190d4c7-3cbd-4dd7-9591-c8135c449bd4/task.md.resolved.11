@@ -1,0 +1,4 @@
+- [ ] Install training dependencies (`tensorflow`, `scikit-learn`)
+- [ ] Run [train_mix_model.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/train_mix_model.py)
+- [ ] Analyze training results (Accuracy, Loss)
+- [ ] Verify model file creation ([models/mix_model.h5](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/models/mix_model.h5))

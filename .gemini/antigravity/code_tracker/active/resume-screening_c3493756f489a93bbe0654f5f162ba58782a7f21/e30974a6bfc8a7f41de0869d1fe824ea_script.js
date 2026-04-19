@@ -1,0 +1,228 @@
+Ã8console.log("üõ†Ô∏è script.js is being executed...");
+
+function uploadResume(droppedFile) {
+  const fileInput = document.getElementById("resumeFile");
+  const fileNameDisplay = document.getElementById("fileName");
+  const resumeSkills = document.getElementById("resumeSkills");
+  const uploadArea = document.getElementById("uploadArea");
+  const successBadge = document.getElementById("uploadSuccess");
+  const uploadIcon = document.getElementById("uploadIcon");
+
+  const file = droppedFile || (fileInput.files.length > 0 ? fileInput.files[0] : null);
+  if (!file) return;
+
+  console.log("üì§ Uploading file:", file.name);
+
+  // Reset UI
+  successBadge.classList.add("hidden");
+  uploadArea.classList.remove("border-green-500", "bg-green-900/20", "border-red-500", "bg-red-900/20");
+  uploadIcon.textContent = "upload_file";
+  uploadIcon.classList.remove("text-green-400", "text-red-400", "text-yellow-400");
+  uploadIcon.classList.add("text-slate-500");
+
+  fileNameDisplay.textContent = "Parsing " + file.name + "...";
+  uploadArea.classList.add("opacity-50", "pointer-events-none");
+
+  const formData = new FormData();
+  formData.append("file", file);
+
+  fetch("/resumes/upload", {
+    method: "POST",
+    body: formData
+  })
+    .then(res => {
+      if (!res.ok) throw new Error("Upload Failed (HTTP " + res.status + ")");
+      return res.json();
+    })
+    .then(data => {
+      uploadArea.classList.remove("opacity-50", "pointer-events-none");
+      console.log("‚úÖ Parse Success:", data);
+
+      if (data.skills && data.skills.trim().length > 0) {
+        resumeSkills.value = data.skills;
+        fileNameDisplay.textContent = file.name + " (Keywords Found)";
+
+        // ‚úÖ Auto-populate experience if detected
+        if (data.experience > 0) {
+          document.getElementById("experience").value = data.experience;
+          console.log("üìà Experience Detected:", data.experience, "years");
+        }
+
+        // Show Success
+        successBadge.classList.remove("hidden");
+        uploadArea.classList.add("border-green-500", "bg-green-900/20");
+        uploadIcon.textContent = "check_circle";
+        uploadIcon.classList.remove("text-slate-500");
+        uploadIcon.classList.add("text-green-400");
+      } else {
+        fileNameDisplay.textContent = "No keywords found in " + file.name;
+        uploadIcon.textContent = "warning";
+        uploadIcon.classList.add("text-yellow-400");
+        successBadge.classList.remove("hidden");
+        // Clear textarea if no skills found to avoid confusion
+        resumeSkills.value = "";
+      }
+    })
+    .catch(err => {
+      uploadArea.classList.remove("opacity-50", "pointer-events-none");
+      console.error("‚ùå Upload error:", err);
+      showError("Upload Error: " + err.message);
+      fileNameDisplay.textContent = "Select or Drop Resume";
+      uploadIcon.textContent = "error";
+      uploadIcon.classList.add("text-red-400");
+    });
+}
+
+// ‚úÖ Setup Drag and Drop
+document.addEventListener("DOMContentLoaded", () => {
+  console.log("üöÄ Resume Matcher UI Loaded");
+  const dropZone = document.querySelector('label[for="resumeFile"]');
+  if (!dropZone) return;
+
+  ["dragenter", "dragover", "dragleave", "drop"].forEach(eventName => {
+    dropZone.addEventListener(eventName, e => {
+      e.preventDefault();
+      e.stopPropagation();
+    }, false);
+  });
+
+  ["dragenter", "dragover"].forEach(eventName => {
+    dropZone.addEventListener(eventName, () => {
+      dropZone.classList.add("border-blue-500", "bg-slate-700");
+    }, false);
+  });
+
+  ["dragleave", "drop"].forEach(eventName => {
+    dropZone.addEventListener(eventName, () => {
+      dropZone.classList.remove("border-blue-500", "bg-slate-700");
+    }, false);
+  });
+
+  dropZone.addEventListener("drop", e => {
+    const dt = e.dataTransfer;
+    const files = dt.files;
+    if (files.length > 0) {
+      uploadResume(files[0]);
+    }
+  }, false);
+});
+
+function checkMatch() {
+  const resumeSkills = document.getElementById("resumeSkills").value.trim();
+  const experience = document.getElementById("experience").value;
+  const jobRole = document.getElementById("jobRole").value;
+
+  const errorMsg = document.getElementById("errorMsg");
+  errorMsg.classList.add("hidden");
+  errorMsg.textContent = "";
+
+  // ‚úÖ Validation
+  if (!resumeSkills) {
+    return showError("Please enter or upload resume skills");
+  }
+
+  if (!experience || Number(experience) < 0) {
+    return showError("Please enter valid experience");
+  }
+
+  if (!jobRole) {
+    return showError("Please select a job role");
+  }
+
+  const requestBody = {
+    resumeSkills: resumeSkills,
+    experience: Number(experience),
+    jobRole: jobRole
+  };
+
+  console.log("üîç Checking match for:", jobRole);
+
+  fetch("/match/manual", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(requestBody)
+  })
+    .then(res => {
+      if (!res.ok) throw new Error("Match check failed");
+      return res.json();
+    })
+    .then(data => {
+      console.log("üìä Match Result:", data);
+      document.getElementById("resultSection").classList.remove("hidden");
+
+      const statusBadge = document.getElementById("statusBadge");
+      const matchScore = document.getElementById("matchScore");
+      const matchedSkillsDiv = document.getElementById("matchedSkills");
+      const missingSkillsDiv = document.getElementById("missingSkills");
+      const jobTitle = document.getElementById("jobTitle");
+
+      // Status
+      statusBadge.textContent = data.status;
+      statusBadge.className =
+        "px-3 py-1 rounded-full text-xs font-bold " +
+        (data.status === "ACCEPTED" ? "accepted" : "rejected");
+
+      // Match %
+      matchScore.textContent = Math.round(data.matchPercentage || 0) + "%";
+
+      // Detailed status info
+      let statusInfo = "Match for " + data.jobTitle;
+      if (data.status === "REJECTED") {
+        if (data.matchPercentage >= 60 && !data.experienceMatch) {
+          statusInfo += " ‚Ä¢ Rejected: Insufficient Experience";
+        } else if (data.matchPercentage < 60) {
+          statusInfo += " ‚Ä¢ Rejected: Skills Mismatch (< 60%)";
+        }
+      }
+      jobTitle.textContent = statusInfo;
+
+      matchedSkillsDiv.innerHTML = data.matchedSkills
+        .map(skill => `<span class="skill-chip">${skill}</span>`)
+        .join("");
+
+      missingSkillsDiv.innerHTML = data.missingSkills
+        .map(skill => `<span class="skill-chip">${skill}</span>`)
+        .join("");
+
+      // Scroll to result
+      document.getElementById("resultSection").scrollIntoView({ behavior: 'smooth' });
+    })
+    .catch(err => {
+      console.error("Match error:", err);
+      showError("Unable to connect to server. Ensure the app is running.");
+    });
+}
+
+// üî¥ Error helper
+function showError(message) {
+  const errorMsg = document.getElementById("errorMsg");
+  errorMsg.textContent = message;
+  errorMsg.classList.remove("hidden");
+}
+
+// ‚úÖ Explicitly make functions global for inline HTML handlers
+window.uploadResume = uploadResume;
+window.checkMatch = checkMatch;
+:*cascade08:P *cascade08P[*cascade08[ù *cascade08ùŸ*cascade08Ÿ› *cascade08›‰*cascade08‰Â *cascade08Â¯*cascade08¯ë *cascade08ëí*cascade08íï *cascade08ïñ*cascade08ñ© *cascade08©±*cascade08±≤ *cascade08≤« *cascade08«Œ *cascade08ŒÉ*cascade08É¸ *cascade08¸ü*cascade08ü¸ *cascade08¸ü*cascade08üœ *cascade08œ“ *cascade08“¸ *cascade08¸é*cascade08éï *cascade08ï” *cascade08”õ	*cascade08õ	ü	 *cascade08ü	™	 *cascade08™	™	*cascade08™	ˇ	 *cascade08ˇ	¶
+ *cascade08¶
+¨
+*cascade08¨
+≠
+ *cascade08≠
+±
+*cascade08±
+≤
+ *cascade08≤
+π
+*cascade08π
+»
+ *cascade08»
+Œ
+*cascade08Œ
+ﬂ
+ *cascade08ﬂ
+È
+ *cascade08È
+Ò
+*cascade08Ò
+è *cascade08è“ *cascade08“Ç*cascade08Çä *cascade08äô *cascade08ô∫*cascade08∫« *cascade08«Í *cascade08ÍÏ*cascade08Ïü *cascade08ü£*cascade08£§ *cascade08§´*cascade08´¨ *cascade08¨≠*cascade08≠ø *cascade08øæ*cascade08æä *cascade08äã *cascade08ãç*cascade08çé *cascade08éï*cascade08ïñ *cascade08ñ§*cascade08§• *cascade08•’*cascade08’÷ *cascade08÷€ *cascade08€·*cascade08·‚ *cascade08‚„*cascade08„‰ *cascade08‰Ê*cascade08ÊÆ *cascade08ÆØ *cascade08Ø”*cascade08”‘ *cascade08‘‰*cascade08‰Î *cascade08Îù *cascade08ù° *cascade08°ß*cascade08ß∑ *cascade08∑¿ *cascade08¿ *cascade08 À *cascade08À÷ *cascade08÷‹*cascade08‹› *cascade08›ﬁ*cascade08ﬁﬂ *cascade08ﬂ·*cascade08·„ *cascade08„Â *cascade08Â*cascade08Ò *cascade08Òê*cascade08êë *cascade08ëõ*cascade08õú *cascade08ú¶*cascade08¶ß *cascade08ßÆ *cascade08Æ≤*cascade08≤≥ *cascade08≥¥*cascade08¥µ *cascade08µª*cascade08ªº *cascade08ºæ*cascade08æø *cascade08ø¡*cascade08¡¬ *cascade08¬–*cascade08–“ *cascade08“ÿ*cascade08ÿ‹ *cascade08‹‰*cascade08‰Â *cascade08ÂÊ*cascade08ÊÁ *cascade08ÁË*cascade08ËÈ *cascade08ÈÏ*cascade08ÏÌ*cascade08ÌÙ*cascade08Ùı *cascade08ıˆ*cascade08ˆ˜ *cascade08˜ˇ *cascade08ˇÖ*cascade08ÖÜ *cascade08Üà*cascade08àâ *cascade08âé*cascade08éè *cascade08èó*cascade08ó° *cascade08°¢*cascade08¢§ *cascade08§¶*cascade08¶ß *cascade08ß´*cascade08´Ø *cascade08Ø≤*cascade08≤≥ *cascade08≥∂*cascade08∂∑ *cascade08∑» *cascade08»Á *cascade08Á∞*cascade08∞æ *cascade08æø *cascade08ø√*cascade08√” *cascade08”Î *cascade08ÎÚ *cascade08Ú˘ *cascade08˘˙*cascade08˙˚ *cascade08˚¸*cascade08¸˛ *cascade08˛Ç*cascade08ÇÉ *cascade08ÉÑ *cascade08ÑÖ*cascade08ÖÜ*cascade08Üá*cascade08á« *cascade08«€ *cascade08€·*cascade08·‚ *cascade08‚„*cascade08„‰ *cascade08‰Ê*cascade08Ê° *cascade08°Æ *cascade08ÆÖ *cascade08Ö∂*cascade08∂° *cascade08°‹" *cascade08‹"Ê"*cascade08Ê"∏% *cascade08∏%Ô%*cascade08Ô%î' *cascade08î'ﬂ'*cascade08ﬂ'È' *cascade08È'Ò'*cascade08Ò'á( *cascade08á(∑(*cascade08∑(á. *cascade08á.â.*cascade08â.ï. *cascade08ï.ó.*cascade08ó.ù. *cascade08ù.·.*cascade08·.È. *cascade08È.˙.*cascade08˙.˚. *cascade08˚.¸.*cascade08¸.˝. *cascade08˝.˛.*cascade08˛.ˇ. *cascade08ˇ.ã/*cascade08ã/å/ *cascade08å/£/*cascade08£/§/ *cascade08§/Ø/*cascade08Ø/≤/ *cascade08≤/µ/*cascade08µ/∂/ *cascade08∂/∑/*cascade08∑/π/ *cascade08π/œ/*cascade08œ/‘/ *cascade08‘/⁄/*cascade08⁄/€/ *cascade08€/Î/*cascade08Î/Ì/ *cascade08Ì/í0*cascade08í0ì0 *cascade08ì0ò0*cascade08ò0ô0 *cascade08ô0ú0*cascade08ú0û0 *cascade08û0Ø0*cascade08Ø0¥0 *cascade08¥0™1*cascade08™1≤1 *cascade08≤1À1*cascade08À1Ó3 *cascade08Ó3„4*cascade08„4ˆ4 *cascade08ˆ4˘4*cascade08˘4Ü5 *cascade08Ü5±5*cascade08±5◊5 *cascade08◊5Û5*cascade08Û5¬7 *cascade08¬7Ã8*cascade08"(c3493756f489a93bbe0654f5f162ba58782a7f212òfile:///c:/Users/Rathindra/Desktop/Project/Smart%20Resume%20Screening%20&%20Job%20Matching%20System/resume-screening/src/main/resources/static/script.js:tfile:///c:/Users/Rathindra/Desktop/Project/Smart%20Resume%20Screening%20&%20Job%20Matching%20System/resume-screening

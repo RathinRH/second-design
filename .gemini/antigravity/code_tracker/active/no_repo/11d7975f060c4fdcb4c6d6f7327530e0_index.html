@@ -1,0 +1,755 @@
+®ü<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acoustic Heart‚ÄìLung‚ÄìNoise Classification</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+
+            --success-bg: #ecfdf5;
+            --success-text: #059669;
+            --danger-bg: #fef2f2;
+            --danger-text: #dc2626;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg-color);
+            background-image: radial-gradient(#e0e7ff 1px, transparent 1px);
+            background-size: 24px 24px;
+            color: var(--text-main);
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* --- Global Header (Logo) --- */
+        .global-header {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            padding: 1rem 0 2rem 0;
+        }
+
+        .university-logo {
+            max-width: 220px;
+            height: auto;
+            /* Blends the white background of the JPG with the page background */
+            mix-blend-mode: multiply;
+            display: block;
+        }
+
+        /* --- Dashboard Grid --- */
+        .dashboard-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            /* Side by side on desktop */
+            gap: 2rem;
+            width: 100%;
+            max-width: 1200px;
+            /* Wider container */
+            align-items: start;
+        }
+
+        @media (max-width: 900px) {
+            .dashboard-container {
+                grid-template-columns: 1fr;
+                /* Stack on mobile/tablet */
+            }
+        }
+
+        /* --- Panels --- */
+        .panel {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            border-radius: 24px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            padding: 2.5rem;
+            height: 100%;
+            min-height: 450px;
+            /* Ensure visual balance */
+            display: flex;
+            flex-direction: column;
+        }
+
+        .panel-left {
+            /* Input Section */
+        }
+
+        .panel-right {
+            /* Result Section */
+            justify-content: flex-start;
+        }
+
+
+        .header {
+            text-align: left;
+            /* Align text left in the input panel */
+            margin-bottom: 2rem;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 0;
+            background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+
+        .header p {
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .mode-selector {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 0.8rem;
+            margin-bottom: 2rem;
+        }
+
+        .mode-option input {
+            display: none;
+        }
+
+        .mode-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 0.8rem;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .mode-option input:checked+.mode-card {
+            border-color: var(--primary);
+            background-color: #eef2ff;
+            color: var(--primary);
+        }
+
+        .mode-title {
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-top: 0.4rem;
+        }
+
+        .mode-icon {
+            font-size: 1.4rem;
+        }
+
+        .upload-area {
+            border: 2px dashed #cbd5e1;
+            border-radius: 16px;
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background-color: #f8fafc;
+            margin-bottom: 1.5rem;
+            /* Removed flex-grow to decrease size */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .upload-area:hover {
+            border-color: var(--primary);
+            background-color: #eef2ff;
+        }
+
+        .upload-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .file-name-display {
+            font-weight: 500;
+            margin-top: 0.5rem;
+            word-break: break-all;
+        }
+
+        .analyze-btn {
+            background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            width: 100%;
+            cursor: pointer;
+            margin-top: auto;
+            /* Push to bottom if needed */
+        }
+
+        /* Result Styles */
+        .result-container {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            /* Hidden by default, managed by JS/CSS class */
+            display: none;
+        }
+
+        .result-container.visible {
+            opacity: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            /* Removed height: 100% to let it fit content */
+        }
+
+        /* Placeholder for Right Panel when empty */
+        .result-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        .result-placeholder-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        .result-card {
+            background-color: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .result-label {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .result-value {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .status-badge {
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .badge-normal {
+            background-color: var(--success-bg);
+            color: var(--success-text);
+        }
+
+        .badge-abnormal {
+            background-color: var(--danger-bg);
+            color: var(--danger-text);
+        }
+
+        .recommendation-box {
+            background-color: #f1f5f9;
+            border-radius: 12px;
+            padding: 1.5rem;
+            border-left: 4px solid var(--primary);
+            /* Removed flex-grow to auto-size to content */
+        }
+
+        .rec-title {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .rec-text {
+            color: var(--text-muted);
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 3rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-align: center;
+            padding-bottom: 1rem;
+        }
+
+        /* Spinner */
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+            display: none;
+            margin-right: 0.5rem;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Upload Section Animation */
+        .upload-section {
+            display: flex;
+            flex-direction: column;
+            /* Removed flex-grow here as well to respect content size */
+            opacity: 0.5;
+            pointer-events: none;
+            /* Disable until mode selected */
+            transition: all 0.3s;
+        }
+
+        .upload-section.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+    </style>
+</head>
+
+
+<body>
+
+    <!-- Global Header -->
+    <div class="global-header">
+        <img src="{{ url_for('static', filename='images/reva_logo.jpg') }}" alt="Reva University Logo"
+            class="university-logo">
+    </div>
+
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+
+        <!-- Left Panel: Input -->
+        <div class="panel panel-left">
+            <div class="header">
+                <h1>Acoustic Heart‚ÄìLung‚ÄìNoise Classification</h1>
+                <p>Advanced Sound Analysis</p>
+            </div>
+
+            <form id="uploadForm" style="display: flex; flex-direction: column; height: 100%;">
+                <!-- Mode Selection -->
+                <div class="mode-selector">
+                    <label class="mode-option">
+                        <input type="radio" name="model_type" value="heart">
+                        <div class="mode-card">
+                            <span class="mode-icon">‚ù§Ô∏è</span>
+                            <span class="mode-title">Heart</span>
+                        </div>
+                    </label>
+                    <label class="mode-option">
+                        <input type="radio" name="model_type" value="lung">
+                        <div class="mode-card">
+                            <span class="mode-icon">ü´Å</span>
+                            <span class="mode-title">Lung</span>
+                        </div>
+                    </label>
+                    <label class="mode-option">
+                        <input type="radio" name="model_type" value="mix">
+                        <div class="mode-card">
+                            <span class="mode-icon">‚ú®</span>
+                            <span class="mode-title">Mix (Both)</span>
+                        </div>
+                    </label>
+                </div>
+
+                <!-- Upload Area -->
+                <div class="upload-section" id="uploadSection">
+                    <div class="upload-area" id="dropZone">
+                        <div class="upload-icon">‚òÅÔ∏è</div>
+                        <p style="margin:0; color: var(--text-muted);">
+                            Drag & Drop or Click to Upload
+                        </p>
+                        <div class="file-name-display" id="fileName">No file selected</div>
+                        <input type="file" id="fileInput" name="file" accept=".wav" style="display: none;" required>
+                    </div>
+
+                    <button type="submit" class="analyze-btn" id="submitBtn">
+                        <div style="display: flex; justify-content: center; align-items: center;">
+                            <span class="spinner" id="spinner"></span>
+                            <span id="btnText">Analyze Audio</span>
+                        </div>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Right Panel: Results -->
+        <div class="panel panel-right">
+
+            <!-- Placeholder State -->
+            <div class="result-placeholder" id="resultPlaceholder">
+                <div class="result-placeholder-icon">üìä</div>
+                <h3>Analysis Results</h3>
+                <p>Select a mode and upload an audio file to see diagnostic results here.</p>
+            </div>
+
+            <!-- Active Result State -->
+            <div class="result-container" id="resultContainer">
+                <div style="margin-bottom: 1rem;">
+                    <h2 style="margin: 0; font-size: 1.5rem;">Diagnosis Report</h2>
+                    <p style="margin: 0; color: var(--text-muted); font-size: 0.9rem;">AI-Generated Analysis</p>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-row">
+                        <div>
+                            <div class="result-label">Detected Source</div>
+                            <div class="result-value" id="resType">...</div>
+                        </div>
+                        <div class="result-label" id="resTypeConf">...</div>
+                    </div>
+                    <div style="height: 1px; background: var(--border-color); margin: 0.5rem 0;"></div>
+                    <div class="result-row">
+                        <div>
+                            <div class="result-label">Diagnosis</div>
+                            <div class="result-value" id="resCondition" style="font-size: 1.5rem;">...</div>
+                        </div>
+                        <div>
+                            <span id="statusBadge" class="status-badge">
+                                <!-- JS will inject badge here -->
+                            </span>
+                        </div>
+                    </div>
+                    <div class="result-label" id="resConf" style="text-align: right; font-size: 0.8rem;">...</div>
+                </div>
+
+                <div class="recommendation-box">
+                    <div class="rec-title">üí° Recommendation</div>
+                    <div class="rec-text" id="resRec">
+                        ...
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+
+    <script>
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('fileInput');
+        const fileName = document.getElementById('fileName');
+        const form = document.getElementById('uploadForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const btnText = document.getElementById('btnText');
+        const spinner = document.getElementById('spinner');
+
+        const resultContainer = document.getElementById('resultContainer');
+        const resultPlaceholder = document.getElementById('resultPlaceholder');
+
+        const uploadSection = document.getElementById('uploadSection');
+        const modeOptions = document.querySelectorAll('input[name="model_type"]');
+
+        // Result fields
+        const resType = document.getElementById('resType');
+        const resTypeConf = document.getElementById('resTypeConf');
+        const resCondition = document.getElementById('resCondition');
+        const statusBadge = document.getElementById('statusBadge');
+        const resConf = document.getElementById('resConf');
+        const resRec = document.getElementById('resRec');
+
+        // Mode Selection Handler
+        modeOptions.forEach(option => {
+            option.addEventListener('change', () => {
+                uploadSection.classList.add('active');
+            });
+        });
+
+        // Drag & Drop
+        dropZone.addEventListener('click', () => fileInput.click());
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('dragover');
+            dropZone.style.borderColor = 'var(--primary)';
+            dropZone.style.backgroundColor = '#eef2ff';
+        });
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('dragover');
+            dropZone.style.borderColor = '#cbd5e1';
+            dropZone.style.backgroundColor = '#f8fafc';
+        });
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('dragover');
+            dropZone.style.borderColor = '#cbd5e1';
+            dropZone.style.backgroundColor = '#f8fafc';
+
+            if (e.dataTransfer.files.length) {
+                fileInput.files = e.dataTransfer.files;
+                updateFileName();
+            }
+        });
+
+        fileInput.addEventListener('change', updateFileName);
+
+        function updateFileName() {
+            if (fileInput.files.length) {
+                fileName.textContent = fileInput.files[0].name;
+                fileName.style.color = 'var(--primary)';
+            }
+        }
+
+        // Submit
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!fileInput.files.length) return;
+
+            // Loading State
+            btnText.textContent = 'Processing...';
+            spinner.style.display = 'block';
+            submitBtn.disabled = true;
+
+            // UI State: Hide previous results if any
+            resultContainer.classList.remove('visible');
+            // Keep placeholder hidden (should be handled by success/fail logic)
+            // But for simple transition:
+            resultPlaceholder.style.display = 'none';
+
+            const formData = new FormData(form);
+
+            try {
+                // Minimum loading time for UX
+                const [response] = await Promise.all([
+                    fetch('/predict', { method: 'POST', body: formData }),
+                    new Promise(resolve => setTimeout(resolve, 800))
+                ]);
+
+                const data = await response.json();
+
+                if (data.error) throw new Error(data.error);
+
+                // Populate Data
+                resType.textContent = data.type + " Sound";
+                resTypeConf.textContent = `Type Confidence: ${(data.type_confidence * 100).toFixed(0)}%`;
+
+                resCondition.textContent = data.condition;
+                resConf.textContent = `Diagnosis Confidence: ${(data.confidence * 100).toFixed(1)}%`;
+
+                // Badge Style
+                const isNormal = data.condition.toLowerCase() === 'normal';
+                statusBadge.className = isNormal ? 'status-badge badge-normal' : 'status-badge badge-abnormal';
+                statusBadge.innerHTML = isNormal ? '‚óè Normal' : '‚óè Abnormal';
+
+                // Recommendation
+                resRec.textContent = data.recommendation;
+
+                // Show Results
+                resultPlaceholder.style.display = 'none';
+                resultContainer.classList.add('visible');
+
+            } catch (err) {
+                alert('Error: ' + err.message);
+                resultPlaceholder.style.display = 'flex'; // Show placeholder again on error?
+            } finally {
+                btnText.textContent = 'Analyze Audio';
+                spinner.style.display = 'none';
+                submitBtn.disabled = false;
+            }
+        });
+    </script>
+</body>
+
+</html>† †´*cascade08
+´≠ ≠≤*cascade08
+≤≥ ≥ø*cascade08
+ø¿ ¿ *cascade08
+ Ω	 Ω	›	*cascade08
+›	˘	 ˘	è
+ *cascade08
+è
+Â
+ Â
+Á
+*cascade08Á
+Ë
+ *cascade08Ë
+Î
+*cascade08Î
+Ï
+ *cascade08Ï
+Ó
+*cascade08
+Ó
+Ò
+ Ò
+Ú
+*cascade08Ú
+Û
+ *cascade08Û
+ı
+*cascade08
+ı
+˚
+ ˚
+ˇ
+*cascade08
+ˇ
+Ä ÄÅ *cascade08ÅÇ *cascade08ÇÑ*cascade08
+ÑÖ Öá*cascade08
+áë ëï*cascade08
+ïñ ñò*cascade08
+òö öõ*cascade08
+õù ùû*cascade08
+ûü ü† *cascade08†°*cascade08
+°… … *cascade08 À *cascade08À–*cascade08–“ *cascade08“’*cascade08’Â *cascade08ÂË*cascade08ËÈ *cascade08ÈÏ*cascade08ÏÌ *cascade08ÌÚ*cascade08ÚÛ *cascade08ÛÙ*cascade08Ùã *cascade08ãå*cascade08åç *cascade08çè*cascade08èë *cascade08ëí*cascade08íî *cascade08îï*cascade08ïô *cascade08ôö*cascade08
+öõ õú*cascade08úû *cascade08ûü *cascade08
+ü† †°*cascade08°Â *cascade08ÂÊ*cascade08Êñ *cascade08ñô*cascade08ôõ *cascade08õú*cascade08úù *cascade08ù†*cascade08†° *cascade08°§*cascade08§ß *cascade08ß¨*cascade08¨Æ *cascade08Æ∞*cascade08∞≤ *cascade08≤≥*cascade08≥π *cascade08πº*cascade08ºΩ *cascade08Ωæ*cascade08æø *cascade08ø¡*cascade08¡√ *cascade08√«*cascade08«» *cascade08»Ã*cascade08ÃÕ *cascade08Õ–*cascade08–— *cascade08—”*cascade08”‘ *cascade08‘’*cascade08’Ê *cascade08ÊÁ*cascade08ÁË *cascade08ËÎ*cascade08ÎÌ *cascade08ÌÓ*cascade08Ó *cascade08Ò*cascade08ÒÚ *cascade08Úı*cascade08ıˆ *cascade08ˆ˚*cascade08˚¸ *cascade08¸Å*cascade08ÅÉ *cascade08ÉÖ*cascade08Öà *cascade08àõ*cascade08õ¶ *cascade08
+¶≥ ≥‹*cascade08
+‹ã ãó *cascade08
+ó∑ ∑€*cascade08
+€é é≠*cascade08
+≠Ø ØØ*cascade08ØØ*cascade08
+Ø∫ ∫Ω*cascade08
+ΩÌ Ì*cascade08
+∆  ∆ « *cascade08
+« ç! ç!Æ!*cascade08
+Æ!ø# ø#¿#*cascade08
+¿#·# ·#‚#*cascade08
+‚#§$ §$•$*cascade08
+•$∞% ∞%±% *cascade08
+±%µ% µ%∑% *cascade08
+∑%Í& Í&©(*cascade08
+©(á* á*à**cascade08
+à*Ú* Ú*Û**cascade08Û*ˆ* *cascade08ˆ*ö+*cascade08ö+Ï+ *cascade08Ï+Ì+*cascade08Ì+⁄,*cascade08
+⁄,›, ›,Ï, *cascade08Ï,≥-*cascade08≥-¥- *cascade08¥-Î-*cascade08Î-Ì- *cascade08Ì-Å. *cascade08Å.Ã.*cascade08Ã.„. *cascade08„.ˇ.*cascade08ˇ.à/ *cascade08à/ú/*cascade08ú/û/ *cascade08û/Ó/*cascade08Ó/Ô/ *cascade08Ô/˜/*cascade08˜/¯/ *cascade08¯/à0*cascade08à0ñ0 *cascade08ñ0ø0*cascade08ø0–0 *cascade08–0ÿ0*cascade08ÿ0Ë0 *cascade08Ë0Ü1*cascade08Ü1á1 *cascade08á1§1*cascade08§1•1 *cascade08•1®1*cascade08®1©1 *cascade08©1™1*cascade08™1´1 *cascade08´1Æ1*cascade08Æ1Ø1 *cascade08Ø1ƒ1*cascade08ƒ1«1 *cascade08«1 1*cascade08 1‹1 *cascade08‹1‚1*cascade08‚1„1 *cascade08„1È1*cascade08È1Í1 *cascade08Í1Ï1*cascade08Ï1Ô1 *cascade08Ô1Ò1*cascade08Ò1Ú1 *cascade08Ú1å2*cascade08å2ñ2 *cascade08ñ2õ2*cascade08õ2ü2 *cascade08ü2∞2*cascade08∞2±2 *cascade08±2≤2*cascade08≤2∂2 *cascade08∂2∫2*cascade08∫2ª2 *cascade08ª2Ω2*cascade08Ω2ø2 *cascade08ø2‹2*cascade08‹2›2 *cascade08›2‚2*cascade08‚2‰2 *cascade08‰2Â2*cascade08Â2Ê2 *cascade08Ê2ˇ2*cascade08ˇ2Ä3 *cascade08Ä3à3*cascade08à3ò3 *cascade08ò3ü3*cascade08ü3†3 *cascade08†3¢3*cascade08¢3®3 *cascade08®3Ω3*cascade08Ω3ø3 *cascade08ø3«3*cascade08«3»3 *cascade08»3…3*cascade08…3À3 *cascade08À3‡3*cascade08‡3·3 *cascade08·3„3*cascade08„3‰3 *cascade08‰3Á3*cascade08Á3Ë3 *cascade08Ë3Ò3*cascade08Ò3Ú3 *cascade08Ú3Ù3*cascade08Ù3ˆ3 *cascade08ˆ3Ç4*cascade08Ç4Ñ4 *cascade08Ñ4å4*cascade08å4é4 *cascade08é4∑4*cascade08∑4«4 *cascade08«4Ã4*cascade08Ã4Õ4 *cascade08Õ4—4*cascade08—4”4 *cascade08”4’4*cascade08’4÷4 *cascade08÷4◊4*cascade08◊4ÿ4 *cascade08ÿ4Ÿ4*cascade08Ÿ4¯4 *cascade08¯4˘4 *cascade08˘4¸4*cascade08¸4˝4 *cascade08˝4ˇ4*cascade08ˇ4Ä5 *cascade08Ä5Ç5*cascade08Ç5Ñ5 *cascade08Ñ5Ö5*cascade08Ö5Ü5 *cascade08Ü5â5*cascade08â5ô5 *cascade08ô5ö5*cascade08ö5õ5 *cascade08õ5ü5*cascade08ü5†5 *cascade08†5¢5*cascade08¢5§5 *cascade08§5®5*cascade08®5∑5 *cascade08∑5π5*cascade08π5∫5 *cascade08∫5º5*cascade08º5Ω5 *cascade08Ω5ø5*cascade08ø5¿5 *cascade08¿5√5*cascade08√5∆5 *cascade08∆5«5*cascade08«5»5 *cascade08»5…5 *cascade08…5 5*cascade08 5Ÿ5 *cascade08Ÿ5⁄5*cascade08⁄5€5 *cascade08€5‹5 *cascade08‹5ﬂ5*cascade08ﬂ5‡5*cascade08‡5‚5 *cascade08‚5Â5*cascade08Â5˛5 *cascade08˛5Ä6 *cascade08Ä6Ü6*cascade08Ü6á6 *cascade08á6ú6*cascade08ú6ù6 *cascade08ù6£6*cascade08£6§6 *cascade08§6«6*cascade08«6»6 *cascade08»6ç7*cascade08ç7é7 *cascade08é7†7*cascade08†7°7 *cascade08°7ß7 *cascade08
+ß7º7 º7 8*cascade08 8À8 *cascade08À8Ã8 *cascade08Ã8Ù8*cascade08Ù8ı8 *cascade08ı8â:*cascade08â:ä: *cascade08ä:•:*cascade08•:¶: *cascade08¶:ë;*cascade08ë;ì; *cascade08ì;ó;*cascade08ó;ò; *cascade08ò;≥;*cascade08≥;µ; *cascade08µ;”;*cascade08”;’; *cascade08’;÷; *cascade08÷;Ì;*cascade08Ì;Ó; *cascade08Ó;˛;*cascade08˛;ˇ; *cascade08ˇ;ô<*cascade08ô<ö< *cascade08ö<›<*cascade08›<ﬁ< *cascade08ﬁ<Ë<*cascade08Ë<Í< *cascade08Í<Ñ=*cascade08Ñ=Ö= *cascade08Ö=î=*cascade08î=ï= *cascade08ï=¢=*cascade08¢=£= *cascade08£=ø=*cascade08ø=¿= *cascade08¿=¿>*cascade08¿>¡> *cascade08¡>◊>*cascade08◊>ÿ> *cascade08ÿ>µ?*cascade08µ?Û@ *cascade08Û@∞A*cascade08∞A±A *cascade08±A´D *cascade08´D™F*cascade08™F–J *cascade08–J’J*cascade08’J÷J *cascade08÷JÔJ*cascade08ÔJÒJ *cascade08ÒJÚJ*cascade08ÚJÛJ *cascade08ÛJˆJ*cascade08ˆJ˜J *cascade08˜J˙J*cascade08˙J¸J *cascade08¸JÇK*cascade08ÇKëK *cascade08ëKóK*cascade08óKöK *cascade08öKúK*cascade08úKûK *cascade08ûK£K*cascade08£K¶K *cascade08¶KßK*cascade08ßKØK*cascade08ØK∞K*cascade08∞K¿K*cascade08¿K¡K *cascade08¡KÕK*cascade08ÕKÂK *cascade08ÂKÁK*cascade08ÁKˆK *cascade08ˆK˙K*cascade08˙K˚K *cascade08˚K¸K*cascade08¸K˝K *cascade08˝KÅL*cascade08ÅLÇL *cascade08ÇLÉL*cascade08ÉLÑL *cascade08ÑLáL*cascade08áLàL *cascade08àLëL*cascade08ëLíL *cascade08íLüL*cascade08üL†L *cascade08†L•L*cascade08•L¶L *cascade08¶LØL*cascade08ØL∞L *cascade08∞L±L*cascade08±L≤L *cascade08≤L¥L*cascade08¥L∂L *cascade08∂L∫L*cascade08∫L⁄L *cascade08⁄L€L*cascade08€LÑM *cascade08ÑMàM*cascade08àMâM*cascade08âM≥M *cascade08≥M¥M*cascade08¥MµM *cascade08µM∂M*cascade08∂M∫M *cascade08∫MæM*cascade08æM¿M *cascade08¿M¡M*cascade08¡M√M *cascade08√M∆M*cascade08∆M‘M *cascade08‘MﬂM *cascade08ﬂM‡M*cascade08‡M‚M *cascade08‚M„M*cascade08„MËM *cascade08
+ËM˛M ˛MÅN*cascade08
+ÅNÇN ÇNÉN*cascade08
+ÉNÑN ÑNÖN *cascade08ÖNÜN*cascade08ÜNáN *cascade08áNçN*cascade08
+çNèN èNíN*cascade08
+íN•N •N¨N*cascade08
+¨N∂N ∂NæN *cascade08æN¯N *cascade08¯N˘N*cascade08˘NƒO *cascade08ƒO–O*cascade08–O÷O *cascade08÷OìQ*cascade08ìQúQ *cascade08
+úQüQ üQ™Q*cascade08
+™Q¨Q ¨Q∏Q*cascade08
+∏QπQ πQæQ*cascade08
+æQøQ øQ…Q*cascade08
+…Q“Q “Q÷Q*cascade08
+÷QÇR ÇRÉR *cascade08
+ÉRäR äRéR*cascade08
+éRòR òRõR*cascade08
+õR£R £R§R*cascade08
+§R©R ©RπR *cascade08πRˆR*cascade08ˆR˘R *cascade08˘R˝R*cascade08˝RáS *cascade08áSâS*cascade08âSüS *cascade08
+üS¢S ¢S£S*cascade08£SßS*cascade08
+ßSØS ØS≤S*cascade08
+≤SœS œS”S*cascade08
+”S·S ·S„S *cascade08
+„SìT ìTîT*cascade08îTòT*cascade08
+òTΩT ΩTÀT*cascade08
+ÀTŒT ŒT—T*cascade08
+—T„T „TÂT *cascade08ÂTÊT*cascade08
+ÊTˇT ˇTÉU*cascade08
+ÉUôU ôUõU*cascade08
+õU¬U ¬UƒU *cascade08
+ƒU⁄U ⁄UﬁU*cascade08
+ﬁUÖV ÖVâV*cascade08âVäV*cascade08
+äV•V •V®V *cascade08
+®VµV µVπV*cascade08
+πV√V √V«V*cascade08
+«V”V ”V◊V*cascade08
+◊VÙV ÙV¯V*cascade08
+¯VãW ãWåW*cascade08
+åW±W ±WæW*cascade08
+æW¡W ¡W√W*cascade08
+√W‘W ‘W◊W *cascade08◊WŸW*cascade08
+ŸWÚW ÚWˆW*cascade08
+ˆWåX åXéX*cascade08
+éX≥X ≥X¥X *cascade08
+¥XÀX ÀXœX*cascade08
+œXıX ıX¯X*cascade08¯X˘X*cascade08
+˘XåY åYçY*cascade08
+çYïY ïYôY*cascade08ôYõY *cascade08
+õY≥Y ≥YµY*cascade08
+µY¡Y ¡Y≈Y*cascade08≈Y«Y*cascade08
+«Y‰Y ‰YËY*cascade08
+ËY˙Y ˙Y¸Y*cascade08
+¸Y°Z °Z≠Z*cascade08
+≠Z∞Z ∞Z±Z*cascade08
+±Z¡Z ¡Z≈Z*cascade08≈Z»Z*cascade08
+»Z·Z ·ZÂZ*cascade08ÂZÊZ*cascade08
+ÊZ°[ °[•[*cascade08
+•[π[ π[Ω[*cascade08
+Ω[Ÿ[ 
+Ÿ[€[ €[›[*cascade08
+›[ﬁ[ ﬁ[ﬂ[*cascade08
+ﬂ[‡[ 
+‡[È[ È[Î[*cascade08
+Î[ˇ[ ˇ[Å\*cascade08
+Å\â\ â\ç\*cascade08ç\é\ *cascade08
+é\Ø\ Ø\≥\*cascade08≥\∑\*cascade08
+∑\¡\ ¡\ƒ\*cascade08
+ƒ\–\ –\—\*cascade08
+—\“\ “\Á\ *cascade08Á\Î\*cascade08Î\®] *cascade08®]™]*cascade08™]∏] *cascade08∏]∫] *cascade08∫]º]*cascade08º]Ω] *cascade08
+Ω]”] ”]·]*cascade08
+·]Â] Â]È]*cascade08
+È]˘] ˘]˝]*cascade08
+˝]§^ §^•^*cascade08•^ß^ *cascade08
+ß^∑^ ∑^π^ *cascade08π^º^*cascade08
+º^Ì^ Ì^Ò^*cascade08
+Ò^Ñ_ Ñ_à_*cascade08à_â_*cascade08
+â_©_ ©_™_*cascade08
+™_∫_ ∫_Ω_*cascade08Ω_¡_*cascade08
+¡_«_ «_À_*cascade08À_Õ_ *cascade08
+Õ_›_ ›_ﬂ_*cascade08
+ﬂ_˝_ ˝_ã`*cascade08
+ã`§` §`®`*cascade08®`¨`*cascade08
+¨`∏` ∏`öa *cascade08öaõa*cascade08õaúa*cascade08úa´a *cascade08´aÆa*cascade08
+Æa∏a ∏aºa*cascade08
+ºa»a »aÃa*cascade08
+Ãa‘a ‘a‚a*cascade08
+‚aÚa ÚaÅb*cascade08
+ÅbÖb Öbòb *cascade08òbõb *cascade08õbüb*cascade08übÎb *cascade08ÎbÓb*cascade08Óbb*cascade08bÜc *cascade08Ücác*cascade08ác≥c *cascade08≥c∑c*cascade08∑cπc *cascade08πc‚c *cascade08
+‚cÒc Òcåd *cascade08ådêd*cascade08êdòd *cascade08òdúd*cascade08údüd *cascade08üdÆd *cascade08
+Æd∑d ∑d√d *cascade08√d«d*cascade08«dœd *cascade08œd“d*cascade08“d‘d *cascade08
+‘d⁄d ⁄d€d*cascade08
+€d‰d ‰dÙd*cascade08Ùd¯d*cascade08
+¯d¸d ¸dÑe *cascade08Ñeëe*cascade08ëe±e *cascade08±eÿh*cascade08ÿhÅi *cascade08Åiök*cascade08ök¡k *cascade08¡k≈k*cascade08≈kÔk *cascade08ÔkÚk*cascade08ÚkÖl *cascade08ÖlÜl *cascade08Ülál*cascade08álél *cascade08élíl*cascade08íl”l *cascade08
+”l€l €lÒl *cascade08ÒlÛl *cascade08Ûl˜l*cascade08˜l©m *cascade08©m≠m*cascade08≠mØm*cascade08Øm…m *cascade08…mÃm *cascade08Ãm›m *cascade08›m·m*cascade08·mßn *cascade08ßn´n*cascade08´n≥n *cascade08≥n∑n*cascade08∑núo *cascade08úoûo*cascade08ûo´o *cascade08´oÆo *cascade08Æo∞o*cascade08∞oﬁo *cascade08ﬁo‚o*cascade08‚oÈo *cascade08ÈoÌo*cascade08ÌoÓo *cascade08Óo∞p *cascade08∞p≥p*cascade08≥p…p *cascade08…pÀp*cascade08ÀpÃp*cascade08Ãp∞q *cascade08∞q≤q *cascade08≤q∂q*cascade08∂qæq *cascade08æq¿q*cascade08¿q‘q *cascade08‘q÷q*cascade08÷q›q *cascade08›q·q*cascade08·qßr *cascade08ßr®r*cascade08®r¿r *cascade08¿rƒr*cascade08ƒr«r*cascade08«rÉs *cascade08Ésás*cascade08ás†s *cascade08†s§s*cascade08§s®s*cascade08®s∞s *cascade08∞s≤s*cascade08≤s≥s*cascade08≥s¬s *cascade08¬sƒs*cascade08ƒsÃs *cascade08Ãs–s*cascade08–s—s *cascade08—sÃt *cascade08Ãt–t*cascade08–t⁄t *cascade08⁄tﬁt*cascade08ﬁtﬂt *cascade08ﬂtúu *cascade08úu†u*cascade08†u“u *cascade08“u÷u*cascade08÷u◊u *cascade08◊uûv *cascade08ûv¢v*cascade08¢v•v *cascade08•v¡v*cascade08¡vŸv *cascade08Ÿv˝v *cascade08˝vˇv *cascade08ˇvÅw*cascade08Åwèw *cascade08èwòw *cascade08òwÿz *cascade08ÿz⁄z*cascade08⁄zß{ *cascade08ß{˙{*cascade08˙{ÊÅ *cascade08ÊÅÁÅ*cascade08ÁÅÈÅ *cascade08ÈÅÍÅ*cascade08ÍÅ˙é *cascade08˙é≥è*cascade08≥èÌè *cascade08Ìè°ë*cascade08°ëóõ *cascade08óõ“õ*cascade08“õ€ú *cascade08€ú€ú*cascade08€ú∫ù*cascade08∫ùîü *cascade08îü®ü 2^file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/templates/index.html

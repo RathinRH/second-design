@@ -1,0 +1,15 @@
+# Tasks
+
+- [ ] Planning & Design [/]
+    - [ ] Research NLP libraries for Java semantic matching [ ]
+    - [ ] Create implementation plan [ ]
+- [ ] Implement Resume Parsing [ ]
+    - [ ] Update [pom.xml](file:///c:/Users/Rathindra/Desktop/Project/Smart%20Resume%20Screening%20&%20Job%20Matching%20System/resume-screening/pom.xml) with Apache Tika [ ]
+    - [ ] Create `ResumeParsingService` [ ]
+    - [ ] Update `ResumeController` to handle file uploads [ ]
+- [ ] Implement Semantic NLP Matching [ ]
+    - [ ] Integrate NLP library (e.g., OpenNLP, DeepLearning4j, or Spring AI) [ ]
+    - [ ] Implement semantic similarity logic in `MatchingService` [ ]
+- [ ] Verification [ ]
+    - [ ] Test PDF/Word parsing [ ]
+    - [ ] Verify semantic matching (e.g., "Spring Boot" matching "Java") [ ]

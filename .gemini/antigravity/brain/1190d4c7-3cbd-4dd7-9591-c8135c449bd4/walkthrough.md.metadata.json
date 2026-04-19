@@ -1,0 +1,6 @@
+{
+  "artifactType": "ARTIFACT_TYPE_WALKTHROUGH",
+  "summary": "Documentation of the migration from TensorFlow to Scikit-Learn.\nDue to environment incompatibility (Python 3.14 vs TensorFlow 2.15), I migrated the entire Machine Learning backend to Scikit-Learn.\n- **Models**: Replaced CNN/LSTM with Random Forest Classifiers.\n- **Training**: Updated `train_*.py` scripts and created `src/rebuild_models.py`.\n- **Inference**: Updated `src/app.py` to use `joblib` and `predict_proba`.\n- **Results**: Successfully retrained all models with confirmed high accuracy.\n- **Dependencies**: Fixed missing `flask` and `pandas`.\n- **Visualization**: Enabled `verbose=2` training logs to show progress (as requested).",
+  "updatedAt": "2026-02-14T07:00:10.014688600Z",
+  "version": "5"
+}

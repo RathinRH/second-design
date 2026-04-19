@@ -1,0 +1,9 @@
+# Task: Fix issues with 'mix' model
+
+- [x] Explore codebase and identify 'mix' model usage <!-- id: 0 -->
+- [x] Reproduce the error or find the root cause <!-- id: 1 -->
+- [x] Standardize dataset loaders ([type](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/dataset_loader_type.py#52-83) and [mix](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/dataset_loader_mix.py#42-81)) <!-- id: 4 -->
+- [x] Update training scripts for new input shape <!-- id: 5 -->
+- [x] Retrain `type_classifier` and `mix_model` <!-- id: 6 -->
+- [x] Fix the issue in the code (if any remaining in [app.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/app.py)) <!-- id: 2 -->
+- [x] Verify the fix <!-- id: 3 -->

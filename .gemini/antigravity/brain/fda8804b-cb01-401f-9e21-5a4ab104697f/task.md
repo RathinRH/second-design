@@ -1,0 +1,31 @@
+# Tasks
+
+- [x] Planning & Design
+    - [x] Research NLP libraries for Java semantic matching
+    - [x] Create implementation plan
+- [x] Implement Resume Parsing
+    - [x] Update `pom.xml` with Apache Tika
+    - [x] Create `ResumeParsingService`
+    - [x] Update `ResumeController` to handle file uploads
+- [x] Implement Semantic NLP Matching
+    - [x] Integrate NLP library (e.g., OpenNLP, DeepLearning4j, or Spring AI)
+    - [x] Implement semantic similarity logic in `MatchingService`
+- [x] Frontend Integration
+    - [x] Add Resume Upload button to UI
+    - [x] Connect frontend to ResumeParsingService
+- [x] Verification
+- [x] Deep Debugging Phase
+    - [x] Fix `ReferenceError: uploadResume is not defined`
+    - [x] Move script to `<head>` with `defer`
+    - [x] Explicitly attach functions to `window`
+    - [x] Synchronize `src/frontend` and `static`
+- [x] Verification
+- [x] Role & Transparency Phase
+    - [x] Add "AI/ML Engineer" to `JobFactory`
+    - [x] Update UI dropdown for AI/ML role
+    - [x] Implement rejection reason display (Experience vs Skills)
+- [x] Experience Detection Phase
+    - [x] Implement Regex-based experience extraction in `ResumeParsingService`
+    - [x] Update `ResumeController` to return detected experience
+    - [x] Update frontend to auto-populate the experience field
+- [x] Verification

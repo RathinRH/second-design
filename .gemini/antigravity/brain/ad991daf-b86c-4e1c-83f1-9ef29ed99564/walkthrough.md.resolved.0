@@ -1,0 +1,34 @@
+# Data Augmentation Complete
+
+I have successfully increased the size of the heart and lung datasets through audio augmentation. This addresses the class imbalance and provides more training data for the models.
+
+## Changes Made
+
+### Augmentation Script
+Created [augment_data.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/augment_data.py) which uses the existing [audio_augmentor.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/audio_augmentor.py) to add:
+- **20** augmented normal heart sounds.
+- **10** augmented normal lung sounds.
+
+### Dataset Growth
+| Category | Original Count | New Count (with Augmented) |
+| :--- | :--- | :--- |
+| **Heart Normal** | 9 | 29 |
+| **Lung Normal** | 12 | 22 |
+
+## Verification Results
+
+### File Count Verification
+I verified that the files were correctly saved to the respective directories:
+- `data/heart/normal`: 29 files (20 prefixed with `aug_`)
+- `data/lung/normal`: 22 files (10 prefixed with `aug_`)
+
+### Feature Extraction Verification
+Ran `src/dataset_loader.py` to verify that the heart model now sees a more balanced segment distribution:
+- **Normal segments**: 574
+- **Abnormal segments**: 474
+
+> [!NOTE]
+> The number of segments is much larger than the number of files because the loader uses a windowing technique (2s windows with 1s stride) to extract multiple samples from each audio file.
+
+## Next Steps
+You can now retrain your models using `src/train_model.py` and `src/train_lung_model.py` to benefit from the increased dataset size and improved balance.

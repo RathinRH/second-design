@@ -1,0 +1,6 @@
+{
+  "artifactType": "ARTIFACT_TYPE_WALKTHROUGH",
+  "summary": "A walkthrough of the improvements made to the cardiopulmonary AI system, highlighting the achievement of over 90% accuracy for both heart and lung classification through windowed segmentation, K-Fold cross-validation, and ensemble inference.",
+  "updatedAt": "2026-02-21T06:55:44.423105900Z",
+  "version": "1"
+}

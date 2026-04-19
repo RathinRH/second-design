@@ -1,0 +1,8 @@
+- [x] Install `scikit-learn` and `joblib`
+- [x] Migrate [train_mix_model.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/train_mix_model.py) to Random Forest
+- [x] Migrate [train_lung_model.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/train_lung_model.py) to Random Forest
+- [x] Migrate [train_model.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/train_model.py) (Heart) to Random Forest
+- [x] Migrate [train_type_classifier.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/train_type_classifier.py) to Random Forest
+- [x] Update [app.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/app.py) logic for new models
+- [x] Create [rebuild_models.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/rebuild_models.py)
+- [ ] Run [rebuild_models.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/rebuild_models.py) to train all new models

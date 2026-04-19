@@ -1,0 +1,36 @@
+# Implementation Plan - Resume Parsing & AI/NLP Matching
+
+This plan outlines the integration of Apache Tika for resume parsing and an NLP approach for semantic similarity matching between resumes and job requirements.
+
+## Proposed Changes
+
+### Dependencies
+#### [MODIFY] [pom.xml](file:///c:/Users/Rathindra/Desktop/Project/Smart%20Resume%20Screening%20&%20Job%20Matching%20System/resume-screening/pom.xml)
+- Add `apache-tika` for file parsing.
+- Add `spring-ai-openai-spring-boot-starter` (or similar) for semantic matching, or a lightweight Word2Vec library if preferred. *Decision: I will use a simple taxonomy/cosine similarity approach first or Spring AI if the user provides an API key. For now, I'll aim for a local semantic approach using a lightweight library.*
+
+### Resume Parsing
+#### [NEW] [ResumeParsingService.java](file:///c:/Users/Rathindra/Desktop/Project/Smart%20Resume%20Screening%20&%20Job%20Matching%20System/resume-screening/src/main/java/com/resume/resumescreening/service/ResumeParsingService.java)
+- Use Apache Tika to extract text from `MultipartFile` (PDF/Word).
+- Basic extraction of skills from text (regex or keyword based).
+
+#### [MODIFY] [ResumeController.java](file:///c:/Users/Rathindra/Desktop/Project/Smart%20Resume%20Screening%20&%20Job%20Matching%20System/resume-screening/src/main/java/com/resume/resumescreening/controller/ResumeController.java)
+- Add an endpoint for file upload.
+- Call `ResumeParsingService` to parse the file and save it as a [Resume](file:///c:/Users/Rathindra/Desktop/Project/Smart%20Resume%20Screening%20&%20Job%20Matching%20System/resume-screening/src/main/java/com/resume/resumescreening/entity/Resume.java#5-60) entity.
+
+### AI/NLP Matching
+#### [MODIFY] [MatchingService.java](file:///c:/Users/Rathindra/Desktop/Project/Smart%20Resume%20Screening%20&%20Job%20Matching%20System/resume-screening/src/main/java/com/resume/resumescreening/service/MatchingService.java)
+- Implement semantic similarity.
+- Use a pre-defined mapping for domain-specific knowledge (e.g., "Spring Boot" -> "Java").
+- (Optional) Use Cosine Similarity on word embeddings if a library is integrated.
+
+## Verification Plan
+
+### Automated Tests
+- Create a unit test for `ResumeParsingService` with a sample PDF/Word file.
+- Create a unit test for [MatchingService](file:///c:/Users/Rathindra/Desktop/Project/Smart%20Resume%20Screening%20&%20Job%20Matching%20System/resume-screening/src/main/java/com/resume/resumescreening/service/MatchingService.java#13-65) to verify that "Spring Boot" matches "Java" (or similar semantic matches).
+
+### Manual Verification
+1. Upload a PDF resume containing "Spring Boot".
+2. Match it against a Job requiring "Java".
+3. Verify that the match percentage reflects the semantic relationship.

@@ -1,0 +1,6 @@
+# Task Checklist
+
+- [x] Analyze project documentation for advantages, disadvantages, and applications
+- [x] Research technical details (CNN-BiLSTM, Mel Spectrograms) to support analysis
+- [ ] Synthesize findings into a comprehensive explanation for the user
+- [ ] Notify user with the results

@@ -1,0 +1,29 @@
+# Create External Testing Dataset
+
+The goal is to create a cleanly organized folder outside the main project directory containing samples of Heart, Lung, and Mixed audio for testing.
+
+## Proposed Changes
+
+### Configuration
+- **External Path**: `C:\Users\Rathindra\Desktop\Minor Project\Testing_Dataset`
+- **Structure**:
+  - `Heart/`
+  - `Lung/`
+  - `Mixed/`
+
+### [NEW] [extract_testing_data.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/extract_testing_data.py)
+A script to:
+1. Create the external directory structure.
+2. Select 20% of files from the `data/` subfolders (preserving "Normal"/"Abnormal" labels for reference).
+3. Copy these files to the new external location.
+
+## User Review Required
+> [!IMPORTANT]
+> This will copy approximately **120-150 audio files** (approx 20% of the dataset) to the new location `C:\Users\Rathindra\Desktop\Minor Project\Testing_Dataset`. 
+> 
+> Please confirm if this location is correct or if you prefer a different folder name.
+
+## Verification Plan
+1. Run the extraction script.
+2. Manually check the new folder on your Desktop.
+3. Verify that it contains subfolders for Heart, Lung, and Mixed data.

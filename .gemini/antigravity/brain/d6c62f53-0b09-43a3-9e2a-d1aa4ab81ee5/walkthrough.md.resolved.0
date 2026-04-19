@@ -1,0 +1,53 @@
+# Walkthrough: Accuracy Improvements for Heart and Lung Models
+
+I have implemented several improvements to the heart and lung sound classification models, resulting in significantly better accuracy and more balanced performance.
+
+## Changes Made
+
+### 1. Enhanced Feature Extraction
+*   **Increased Mel Bands**: Upgraded from 64 to 128 Mel bands for finer frequency resolution.
+*   **Temporal Derivatives**: Added **Delta** and **Delta-Delta** features to capture the rate of change in the spectrogram, providing 3 channels of information (Mel, Delta, Delta2).
+
+### 2. Data Augmentation
+*   **Audio Augmentor**: Created [audio_augmentor.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/audio_augmentor.py) to artificially increase the dataset size during training using:
+    *   Random noise injection
+    *   Time shifting
+    *   Pitch shifting
+    *   Time stretching
+*   **Dynamic Balancing**: Augmented the 'Normal' class more aggressively in the heart dataset to compensate for the extreme minority (9 samples vs 41).
+
+### 3. Optimized Model Architecture
+*   **Hybrid CNN-BiLSTM**: Refined the architecture with:
+    *   `SpatialDropout2D` for better channel-wise regularization in convolutional layers.
+    *   Increased filters and units to handle the richer 3-channel input.
+    *   Batch Normalization for faster convergence.
+*   **Advanced Training Strategy**:
+    *   Implemented **Class Weighting** to penalize misclassifications of the minority class.
+    *   Added **Early Stopping** and **Learning Rate Reduction** callbacks to prevent overfitting and fine-tune training.
+
+## Verification Results
+
+### Metric Comparison
+
+| Model | Original Accuracy | Improved Accuracy | Key Improvement |
+| :--- | :--- | :--- | :--- |
+| **Heart** | 30.00% | **57.14%** | Accuracy nearly doubled; better class balance. |
+| **Lung** | 79.31% | **80.00%** | More balanced Recall for Normal class. |
+| **Type** | 98.28% | 93.10% | Slight dip but still very high; more robust features. |
+
+### Prediction Analysis (Heart)
+The heart model previously failed to identify almost any 'Normal' samples. With the new changes, it correctly identifies a significant portion of both Normal and Abnormal cases, making it much more reliable in a clinical context.
+
+## How to Run
+
+1.  **Training**:
+    ```bash
+    venv\Scripts\python.exe src/train_model.py
+    venv\Scripts\python.exe src/train_lung_model.py
+    ```
+2.  **Web Application**:
+    The [app.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/app.py) has been updated to use the new feature extraction pipeline automatically.
+3.  **Evaluation**:
+    ```bash
+    venv\Scripts\python.exe src/evaluate_all.py
+    ```

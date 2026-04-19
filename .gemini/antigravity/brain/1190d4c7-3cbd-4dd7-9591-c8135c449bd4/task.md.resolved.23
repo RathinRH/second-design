@@ -1,0 +1,5 @@
+- [x] Delete [src/evaluate_model_performance.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/evaluate_model_performance.py) (obsolete).
+- [x] Modify [dataset_loader.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/dataset_loader.py) to remove/silence shape prints.
+- [x] Modify [dataset_loader_lung.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/dataset_loader_lung.py) to remove/silence shape prints.
+- [x] Modify [dataset_loader_mix.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/dataset_loader_mix.py) to remove/silence shape prints.
+- [x] Modify [dataset_loader_type.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/dataset_loader_type.py) to remove/silence shape prints.

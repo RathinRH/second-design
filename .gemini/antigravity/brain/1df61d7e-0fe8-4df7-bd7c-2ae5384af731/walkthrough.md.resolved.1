@@ -1,0 +1,26 @@
+# Web Interface Walkthrough
+
+I have successfully created a web interface for your Cardiopulmonary AI project.
+
+## Models
+- **Type Classifier**: [models/type_classifier.h5](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/models/type_classifier.h5) (Distinguishes Heart vs Lung).
+- **Heart Model**: [models/heart_model.h5](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/models/heart_model.h5) (Normal vs Abnormal).
+- **Lung Model**: [models/lung_model.h5](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/models/lung_model.h5) (Normal vs Abnormal).
+
+## Interface
+- **Backend**: Flask app ([src/app.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/app.py)) serves the models.
+- **Frontend**: [src/templates/index.html](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/templates/index.html) allows file upload and model selection.
+- **URL**: [http://127.0.0.1:5000](http://127.0.0.1:5000)
+
+## How to Use
+1. The app should be running in the background.
+2. Open your browser to [http://127.0.0.1:5000](http://127.0.0.1:5000).
+3. Select the model type (Heart, Lung, or Mixed).
+4. Upload a [.wav](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/data/mix/lung/L0108.wav) file.
+5. Click **Analyze Sound**.
+
+## Troubleshooting
+If the app is not running, you can start it manually:
+```bash
+py -3.10 src/app.py
+```

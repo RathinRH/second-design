@@ -1,0 +1,5 @@
+{
+  "artifactType": "ARTIFACT_TYPE_IMPLEMENTATION_PLAN",
+  "summary": "Comprehensive plan to migrate the remaining Mix model to CNN-BiLSTM and update the web application and evaluation scripts to support the new architecture.",
+  "updatedAt": "2026-02-21T04:15:22.554581700Z"
+}

@@ -1,0 +1,4 @@
+- [x] Revert verbose training logs. (Undone)
+- [x] Update documentation. (Undone)
+- [x] Re-enable verbose training logs (User requested "previous way").
+- [x] Update documentation (Again).

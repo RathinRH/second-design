@@ -1,0 +1,5 @@
+{
+  "artifactType":  "ARTIFACT_TYPE_TASK",
+  "summary":  "Initial task list for building the Mimo Kiosk interface. Includes directory setup, HTML implementation, and adding additional screens like keypad and document selection.",
+  "updatedAt":  "2026-03-06T18:58:22.996247900Z"
+}

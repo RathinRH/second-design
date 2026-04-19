@@ -1,0 +1,3 @@
+- [ ] Identify which script produces "Mix/Type Test Accuracy".
+- [ ] Verify if user is running [src/evaluate_all.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/evaluate_all.py) or another file.
+- [ ] Direct user to run the correct verification script.

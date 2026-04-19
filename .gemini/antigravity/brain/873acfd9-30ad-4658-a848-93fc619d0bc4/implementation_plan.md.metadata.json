@@ -1,0 +1,6 @@
+{
+  "artifactType": "ARTIFACT_TYPE_IMPLEMENTATION_PLAN",
+  "summary": "Reorganize and update project documentation to reflect the CNN-BiLSTM architecture and include the new external testing dataset folder.",
+  "updatedAt": "2026-02-21T11:34:47.848258400Z",
+  "version": "2"
+}

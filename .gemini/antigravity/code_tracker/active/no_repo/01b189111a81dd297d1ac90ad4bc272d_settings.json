@@ -1,0 +1,8 @@
+´{
+    "python.analysis.extraPaths": [
+        "./src"
+    ],
+    "python.analysis.typeCheckingMode": "off",
+    "python.defaultInterpreterPath": "./venv/Scripts/python.exe"
+}n n±*cascade08
+±´ 2[file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/.vscode/settings.json

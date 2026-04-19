@@ -1,0 +1,62 @@
+# Web Interface & Model Deployment Plan
+
+## Goal
+Create a user-friendly web interface that allows users to upload Heart, Lung, or Mixed audio files and receive a "Normal" or "Abnormal" classification. This involves fixing the current "Lung" and "Mix" models to classify Normal/Abnormal (instead of Heart/Lung) and setting up a backend for inference.
+
+## User Review Required
+> [!IMPORTANT]
+> **Environment Issue**: The current default `python` is 3.14, which is incompatible with TensorFlow 2.15. We will use `py -3.10` for all commands or require you to set Python 3.10 as default.
+
+> [!WARNING]
+> **Model Retraining**: The existing "Lung" and "Mix" training scripts were performing Heart vs Lung classification. I will modify them to perform Normal vs Abnormal classification using [mix_labels.csv](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/data/mix_labels.csv). Use of `data/mix` files is assumed.
+
+## Proposed Changes
+
+### Data Loaders
+#### [MODIFY] [dataset_loader_lung.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/dataset_loader_lung.py)
+- **Problem**: Currently loads Heart vs Lung data.
+- **Fix**: Modify to load only files from `data/mix/lung`. Use `mix_labels.csv` to assign labels:
+    - 0: Normal (Lung Sound Type = "Normal")
+    - 1: Abnormal (Lung Sound Type != "Normal")
+
+#### [MODIFY] [dataset_loader_mix.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/dataset_loader_mix.py)
+- **Problem**: Currently loads Heart vs Lung data.
+- **Fix**: Modify to load only files from `data/mix/mixed`. Use `mix_labels.csv` to assign labels:
+    - 0: Normal (Both Heart & Lung = "Normal")
+    - 1: Abnormal (Either/Both != "Normal")
+
+### Training Scripts
+#### [MODIFY] [train_model.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/train_model.py)
+- **Change**: Add `model.save('models/heart_model.h5')`.
+
+#### [MODIFY] [train_lung_model.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/train_lung_model.py)
+- **Change**: Add `model.save('models/lung_model.h5')`. Ensure it uses the updated `dataset_loader_lung`.
+
+#### [MODIFY] [train_mix_model.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/train_mix_model.py)
+- **Change**: Add `model.save('models/mix_model.h5')`. Ensure it uses the updated `dataset_loader_mix`.
+
+### Interface
+#### [NEW] [src/app.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/app.py)
+- **Description**: Flask application.
+    - Route `/`: Renders `index.html`.
+    - Route `/predict`: Accepts POST with audio file and type (heart/lung/mix).
+    - Logic: Loads appropriate `.h5` model, processes audio (using `datasets_loader` logic), returns prediction JSON.
+
+#### [NEW] [src/templates/index.html](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/templates/index.html)
+- **Description**: Frontend interface.
+    - File upload input.
+    - Radio buttons for "Heart", "Lung", "Mixed".
+    - "Analyze" button.
+    - Display result: "Normal" (Green) or "Abnormal" (Red) with confidence score.
+
+## Verification Plan
+
+### Automated Tests
+- Run `py -3.10 src/train_model.py` to verify training and saving.
+- Run `py -3.10 src/app.py` to start the server.
+- Use `curl` or a test script to send a request to `/predict`.
+
+### Manual Verification
+- Start the server.
+- Open `http://p/predict` (in browser, if possible, or verify via logs).
+- Upload test files from `data/heart/normal` and `data/heart/abnormal` and verify correct prediction.

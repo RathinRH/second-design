@@ -1,0 +1,5 @@
+{
+  "artifactType": "ARTIFACT_TYPE_IMPLEMENTATION_PLAN",
+  "summary": "I will restore the missing JavaScript functionality and result display HTML in `src/templates/index.html`. This includes re-adding the result container structure, creating a robust script for handling file uploads, mode selection, and AJAX requests to the `/predict` endpoint. Coverage will be verified by manual testing.",
+  "updatedAt": "2026-02-11T10:27:25.313974100Z"
+}

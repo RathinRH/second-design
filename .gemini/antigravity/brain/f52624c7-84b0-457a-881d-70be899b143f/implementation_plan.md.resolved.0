@@ -1,0 +1,30 @@
+# Add Reva University Logo to UI
+
+The goal is to add the Reva University logo to the center top of the application UI.
+
+## User Review Required
+
+> [!IMPORTANT]
+> **Logo File Needed**: I could not automatically download the official high-resolution logo due to access definitions. I have implemented a placeholder logo.
+> **Action**: Please replace `src/static/images/reva_logo.png` with your actual logo file.
+
+## Proposed Changes
+
+### UI Update
+
+#### [MODIFY] [index.html](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/templates/index.html)
+- Add a logo image container within the `.header` section.
+- Use a placeholder image path initially (`/static/images/reva_logo.png`).
+- Add CSS styles to center and size the logo appropriately.
+
+### Static Assets
+
+#### [NEW] [reva_logo.png](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/static/images/reva_logo.png)
+- Create a placeholder image file or use a placeholder URL in the HTML until the file exists.
+
+## Verification Plan
+
+### Manual Verification
+1.  Open the application in the browser.
+2.  Verify the "REVA UNIVERSITY" text/logo appears at the top center.
+3.  Verify the layout does not break on smaller screens.

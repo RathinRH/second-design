@@ -1,0 +1,52 @@
+# Intelligent Classification Pipeline Plan
+
+## Goal
+Implement a 2-stage analysis pipeline specifically for **Mixed Sounds** (as requested):
+1.  **Stage 1 (Classification)**: Auto-detect if the input sound is **Heart** or **Lung**.
+2.  **Stage 2 (Diagnosis)**: Use the specific model to determine **Normal** vs **Abnormal**.
+3.  **Recommendations**: Provide specific health advice based on the result.
+
+## User Review Required
+> [!NOTE]
+> **Mixed Sound Handling**: You asked to classify mixed sounds as "Heart or Lung". I will train a classifier using the `data/mix/heart` and `data/mix/lung` folders. If a file is purely "Mixed" (contains both), the system will classify it as whichever is more dominant.
+
+## Proposed Changes
+
+### 1. Type Classifier (Stage 1)
+#### [NEW] [src/dataset_loader_type.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/dataset_loader_type.py)
+- **Purpose**: Loads data to distinguish Heart vs Lung.
+- **Data**: 
+    - **Heart**: `data/mix/heart` (Label 0)
+    - **Lung**: `data/mix/lung` (Label 1)
+    - (Ignoring `mixed` folder for training to ensure clear separation).
+
+#### [NEW] [src/train_type_classifier.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/train_type_classifier.py)
+- **Model**: Binary Classifier (Heart vs Lung).
+- **Output**: `models/type_classifier.h5`.
+
+### 2. Update Application Logic
+#### [MODIFY] [src/app.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/app.py)
+- **Logic Change**:
+    1.  Receive audio file.
+    2.  **Stage 1**: Run `type_classifier`. Result = "Heart" or "Lung".
+    3.  **Stage 2**:
+        - If **Heart**: Run `heart_model` (Normal/Abnormal).
+        - If **Lung**: Run `lung_model` (Normal/Abnormal).
+    4.  **Recommendation**: Add specific text for 4 scenarios:
+        - Heart Normal
+        - Heart Abnormal
+        - Lung Normal
+        - Lung Abnormal
+
+#### [MODIFY] [src/templates/index.html](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/templates/index.html)
+- **UI Update**:
+    - Remove "Select Model" radio buttons (System now auto-detects).
+    - Display: "Detected Sound: **[Type]**"
+    - Display: "Diagnosis: **[Normal/Abnormal]**"
+    - Display: "Recommendation: [Text]"
+
+## Verification Plan
+1.  Train `type_classifier`.
+2.  Update `app.py`.
+3.  Test with a Heart file -> Should extract "Heart" -> "Normal/Abnormal" + Rec via UI.
+4.  Test with a Lung file -> Should extract "Lung" -> "Normal/Abnormal" + Rec via UI.

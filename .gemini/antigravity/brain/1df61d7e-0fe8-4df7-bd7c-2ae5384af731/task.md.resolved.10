@@ -1,0 +1,22 @@
+# Task: Create Web Interface for Cardiopulmonary AI
+
+- [x] Explore codebase for existing models and inference logic <!-- id: 0 -->
+- [x] Create [implementation_plan.md](file:///C:/Users/Rathindra/.gemini/antigravity/brain/1df61d7e-0fe8-4df7-bd7c-2ae5384af731/implementation_plan.md) for the web interface <!-- id: 1 -->
+- [x] Update data loaders for Normal/Abnormal classification <!-- id: 2 -->
+    - [x] [dataset_loader_lung.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/dataset_loader_lung.py) <!-- id: 2.1 -->
+    - [x] [dataset_loader_mix.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/dataset_loader_mix.py) <!-- id: 2.2 -->
+- [x] Retrain and running models <!-- id: 3 -->
+    - [x] Install dependencies for Python 3.10 <!-- id: 3.0 -->
+    - [x] [train_model.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/train_model.py) (Heart) <!-- id: 3.1 -->
+    - [x] [train_lung_model.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/train_lung_model.py) (Lung) <!-- id: 3.2 -->
+    - [x] [train_mix_model.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/train_mix_model.py) (Mix) <!-- id: 3.3 -->
+- [x] Create [app.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/app.py) (Flask Backend) <!-- id: 4 -->
+- [x] Create [templates/index.html](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/templates/index.html) (Frontend) <!-- id: 5 -->
+- [/] **NEW**: Implement Stage 1 Classification (Heart vs Lung) <!-- id: 8 -->
+    - [ ] Create `dataset_loader_type.py` (Heart vs Lung) <!-- id: 8.1 -->
+    - [ ] Create `train_type_classifier.py` <!-- id: 8.2 -->
+    - [ ] Train `models/type_classifier.h5` <!-- id: 8.3 -->
+- [ ] **NEW**: Add Health Recommendations <!-- id: 7 -->
+    - [ ] Update [app.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/app.py) logic (2-Stage + Recommendations) <!-- id: 7.1 -->
+    - [ ] Update [templates/index.html](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/templates/index.html) UI <!-- id: 7.2 -->
+- [ ] Verify the interface with sample data (App Running) <!-- id: 6 -->

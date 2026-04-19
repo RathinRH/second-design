@@ -1,0 +1,51 @@
+# Accuracy Improvement Plan for Heart and Lung Models
+
+This plan aims to significantly improve the accuracy and robustness of the heart and lung sound classification models by addressing data scarcity, class imbalance, and feature representation.
+
+## Proposed Changes
+
+### 1. Data Augmentation Component
+We will implement an audio augmentation pipeline to artificially increase the training set size and improve generalization.
+
+#### [NEW] [audio_augmentor.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/audio_augmentor.py)
+*   Implement functions for:
+    *   **Noise Injection**: Adding low-level white noise.
+    *   **Time Shifting**: Randomly shifting audio in time.
+    *   **Pitch Shifting**: Slightly changing the pitch without affecting duration.
+    *   **Time Stretching**: Changing the speed of the audio.
+
+### 2. Dataset Loader Enhancements
+Update feature extraction to provide more informative inputs to the models.
+
+#### [MODIFY] [dataset_loader.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/dataset_loader.py)
+#### [MODIFY] [dataset_loader_lung.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/dataset_loader_lung.py)
+*   **Increase Mel Bands**: 64 -> 128 for better frequency resolution.
+*   **Add Delta Features**: Include first and second-order derivatives (Delta and Delta-Delta) of the Mel Spectrogram.
+*   **Integrate Augmentation**: Apply random augmentations during data loading for the training set.
+
+### 3. Model Architecture Optimizations
+Refine the CNN-BiLSTM architecture to better handle the richer features and prevent overfitting.
+
+#### [MODIFY] [train_model.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/train_model.py)
+#### [MODIFY] [train_lung_model.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/train_lung_model.py)
+*   **Update Input Shape**: Adjust for 128 Mel bands and 3 channels (Mel, Delta, Delta-Delta).
+*   **Spatial Dropout**: Use `SpatialDropout2D` for better regularization in CNN layers.
+*   **GAP Layer**: Consider `GlobalAveragePooling2D` to reduce parameters and overfitting.
+
+### 4. Training Strategy Improvements
+*   **Class Weighting**: Use `compute_class_weight` to handle the imbalance between 'Normal' and 'Abnormal' samples.
+*   **Callbacks**:
+    *   `EarlyStopping`: Stop training when validation loss stops improving.
+    *   `ReduceLROnPlateau`: Dynamically lower the learning rate when progress stalls.
+*   **Batch Size Tuning**: Experiment with smaller batch sizes (e.g., 8 or 16) due to the small dataset size.
+
+## Verification Plan
+
+### Automated Tests
+1.  **Metric Comparison**: Run [evaluate_all.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/evaluate_all.py) before and after changes and compare the [metrics.json](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/metrics.json) results.
+    *   **Goal**: Increase Heart accuracy from 30% to >70% and Lung accuracy from 79% to >85%.
+    *   **Goal**: Improve Recall for the minority ('Normal') class.
+2.  **Training Logs**: Monitor validation accuracy and loss curves to ensure the model is learning effectively without over-fitting.
+
+### Manual Verification
+1.  **Upload Test**: Use the web interface ([app.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/app.py)) to upload known normal and abnormal samples and verify the predictions align with expectations.

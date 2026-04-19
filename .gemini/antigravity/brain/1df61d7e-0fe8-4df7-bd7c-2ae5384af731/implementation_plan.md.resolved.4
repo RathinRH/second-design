@@ -1,0 +1,36 @@
+# Intelligent Classification Pipeline Plan (Refined)
+
+## Goal
+Implement a hybrid interface where:
+1.  **Heart/Lung Options**: User manually selects these for direct analysis.
+2.  **Mix Option**: User selects this to trigger the **2-Stage Pipeline** (Auto-detect Heart/Lung -> Diagnosis).
+3.  **UI Upgrade**: Enhance the visual design to be "Premium" and "Modern".
+
+## Proposed Changes
+
+### Application Logic
+#### [MODIFY] [src/app.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/app.py)
+- **Logic Change**:
+    - Route `/predict` accepts `model_type` (heart, lung, mix).
+    - **If `model_type == 'heart'`**: Use `heart_model`.
+    - **If `model_type == 'lung'`**: Use `lung_model`.
+    - **If `model_type == 'mix'`**:
+        1.  Run `type_classifier`.
+        2.  If "Heart" -> Use `heart_model`.
+        3.  If "Lung" -> Use `lung_model`.
+        4.  Return detection result.
+
+### User Interface
+#### [MODIFY] [src/templates/index.html](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/templates/index.html)
+- **Design Upgrade**:
+    - **Theme**: Dark/Light mode toggle or sleek dark theme with glassmorphism.
+    - **Animations**: Smooth transitions for results.
+    - **Inputs**: Restore Radio Buttons (styled as cards/icons).
+    - **Typography**: Modern fonts (Inter/Outfit).
+    - **Layout**: Centered, card-based layout.
+
+## Verification Plan
+1.  Update [app.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/app.py).
+2.  Update [index.html](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/templates/index.html).
+3.  Test "Heart" mode -> Should run Heart model directly.
+4.  Test "Mix" mode -> Should run Type Classifier -> Then specific model.

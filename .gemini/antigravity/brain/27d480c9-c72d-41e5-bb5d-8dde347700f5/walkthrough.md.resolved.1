@@ -1,0 +1,29 @@
+# Project Fix Walkthrough
+
+I have audited and fixed the codebase to improve reliability and performance. I also resolved the Python version incompatibility by creating a new environment for you.
+
+## Changes Made
+### Code Refactoring
+- **Refactored Data Loaders**: Modified [dataset_loader.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/dataset_loader.py) and related files to prevent slow/unsafe code execution on import.
+- **Updated Training Scripts**: All training scripts now use the optimized data loaders.
+- **Improved App Robustness**: [app.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/app.py) now handles errors gracefully.
+
+### Environment Fix (Crucial)
+Your default Python (3.14) is incompatible with TensorFlow.
+**I have created a new environment `venv_fix` using Python 3.10.**
+
+## How to Run the App
+1.  **Activate the new environment**:
+    ```powershell
+    .\venv_fix\Scripts\Activate.ps1
+    ```
+2.  **Run the application**:
+    ```powershell
+    python src/app.py
+    ```
+3.  **Access the App**:
+    Open your browser to `http://127.0.0.1:5000`.
+
+## Verification
+- I installed all dependencies in `venv_fix`.
+- The application code is patched and ready.

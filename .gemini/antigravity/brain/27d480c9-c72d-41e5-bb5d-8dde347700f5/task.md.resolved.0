@@ -1,0 +1,10 @@
+# Project Fix Task List
+
+- [ ] Audit Project Structure and Dependencies <!-- id: 0 -->
+    - [ ] Check [app.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/app.py) for errors <!-- id: 1 -->
+    - [ ] Check [dataset_loader.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/dataset_loader.py) and other loaders <!-- id: 2 -->
+    - [ ] Run [test_audio_features.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/test_audio_features.py) <!-- id: 3 -->
+- [ ] Fix Identified Issues <!-- id: 4 -->
+- [ ] Verify Fixes <!-- id: 5 -->
+    - [ ] Run [app.py](file:///c:/Users/Rathindra/Desktop/Minor%20Project/cardiopulmonary_ai/src/app.py) successfully <!-- id: 6 -->
+    - [ ] Verify model loading and inference <!-- id: 7 -->
